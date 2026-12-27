@@ -273,6 +273,28 @@
     .field-input:focus, .field-select:focus { outline: none; border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2,132,199,0.18); }
     .field-input:disabled, .field-select:disabled { background: #f1f5f9; color: #64748b; cursor: not-allowed; }
 
+    /* Dropdown kustom Nama Barang (kompatibel Chrome Android & Acode) */
+    .combo-wrap { position: relative; }
+    .combo-dropdown {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 95;
+      max-height: 220px; overflow-y: auto;
+      background: #ffffff; color: #0f172a;
+      border: 1.5px solid #0284c7; border-radius: 10px;
+      box-shadow: 0 12px 26px rgba(15,23,42,0.22);
+      display: none; flex-direction: column;
+    }
+    .combo-dropdown.open { display: flex; }
+    .combo-option {
+      width: 100%; border: 0; border-bottom: 1px solid #e2e8f0;
+      background: #ffffff; color: #0f172a; text-align: left;
+      padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .combo-option:last-child { border-bottom: 0; }
+    .combo-option:hover, .combo-option.active { background: #e0f2fe; color: #0369a1; }
+    .combo-meta { font-size: 10px; font-weight: 800; color: #475569; white-space: nowrap; }
+    .combo-empty { padding: 10px 12px; font-size: 12px; color: #64748b; font-weight: 700; }
+
     /* Kotak kode produksi rapat tanpa spasi di tengah */
     #editBatchPreview.code-preview-box {
       width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 10px;
@@ -738,13 +760,13 @@
         <input id="editSlotKey" type="hidden" />
         <input id="editModalMode" type="hidden" value="edit" />
 
-        <div>
+        <div class="combo-wrap" id="prodakComboWrap">
           <div class="field-row-between">
             <label class="field-label" for="editProduct" style="margin:0;">Nama Barang / Model (Master)</label>
             <button id="toggleScanBtn" class="btn btn-scan" type="button">Scan Kamera</button>
           </div>
-          <input id="editProduct" class="field-input" list="prodakDatalist" type="text" placeholder="Ketik nama barang..." autocomplete="off" />
-          <datalist id="prodakDatalist"></datalist>
+          <input id="editProduct" class="field-input" type="text" placeholder="Ketik nama barang..." autocomplete="off" aria-expanded="false" aria-controls="prodakDropdown" />
+          <div id="prodakDropdown" class="combo-dropdown" role="listbox" aria-label="Daftar Nama Barang"></div>
         </div>
 
         <div id="cameraScanBox" class="camera-box">
@@ -1309,7 +1331,6 @@
         try { await sbFetch('/mutasi_log', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ waktu: entry.waktu, shift: entry.shift, cs: entry.cs, jenis: entry.jenis, alamat: entry.alamat, produk: entry.produk, delta: entry.delta }) }); } catch (err) { reportSbError('log', err); }
       }
 
-      // Skema app_locks sesuai Table Editor: lock_key (text), is_locked (boolean), payload (text), updated_at (timestamp)[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)
       async function upsertLockSupabase(lockKey, lockedVal, noticeText = null) {
         const encodedKey = encodeURIComponent(lockKey);
         const nowIso = new Date().toISOString();
@@ -1599,8 +1620,45 @@
         return getStatus(cell) === filter;
       }
 
+      function closeProdakDropdown() {
+        const dd = document.getElementById('prodakDropdown');
+        const inp = document.getElementById('editProduct');
+        if (dd) dd.classList.remove('open');
+        if (inp) inp.setAttribute('aria-expanded', 'false');
+      }
+
+      function renderProdakDropdown(queryText = '') {
+        const dd = document.getElementById('prodakDropdown');
+        const inp = document.getElementById('editProduct');
+        if (!dd || !inp) return;
+        const q = String(queryText || '').trim().toLowerCase();
+        const matches = prodakList
+          .filter((p) => !q || p.nama_barang.toLowerCase().includes(q))
+          .slice(0, 60);
+
+        if (!matches.length) {
+          dd.innerHTML = `<div class="combo-empty">${prodakList.length ? 'Tidak ada barang yang cocok.' : 'Katalog prodak masih kosong.'}</div>`;
+          dd.classList.add('open');
+          inp.setAttribute('aria-expanded', 'true');
+          return;
+        }
+
+        const currentVal = inp.value.trim().toLowerCase();
+        dd.innerHTML = matches.map((p) => {
+          const isActive = currentVal && p.nama_barang.toLowerCase() === currentVal;
+          const wt = Number(p.berat_kg || 0);
+          const meta = wt > 0 ? `${wt.toFixed(2)} kg` : '';
+          return `<button type="button" class="combo-option ${isActive ? 'active' : ''}" role="option" data-prodak-value="${escapeHtml(p.nama_barang)}"><span>${escapeHtml(p.nama_barang)}</span>${meta ? `<span class="combo-meta">${escapeHtml(meta)}</span>` : ''}</button>`;
+        }).join('');
+        dd.classList.add('open');
+        inp.setAttribute('aria-expanded', 'true');
+      }
+
       function syncProductDatalist() {
-        document.getElementById('prodakDatalist').innerHTML = prodakList.map((p) => `<option value="${escapeHtml(p.nama_barang)}"></option>`).join('');
+        const dd = document.getElementById('prodakDropdown');
+        if (dd && dd.classList.contains('open')) {
+          renderProdakDropdown(document.getElementById('editProduct').value);
+        }
       }
 
       function syncOutputAddressDatalist() {
@@ -1824,7 +1882,7 @@
         const slot = slotKey ? slotsData[slotKey] : null;
         if (slotKey && !slot) return;
         if (slot && isCellLocked(slot.cs, slot.rack)) { showToast(`${slot.cs} CELL ${slot.rack} terkunci.`); return; }
-        syncProductDatalist(); stopCamera();
+        syncProductDatalist(); stopCamera(); closeProdakDropdown();
         currentModalMode = mode;
         const isTaskbarIO = mode === 'input' || mode === 'output';
         document.getElementById('cellModalBox').classList.toggle('fullscreen-input', isTaskbarIO);
@@ -1857,6 +1915,7 @@
       }
 
       function resetFormStandby(mode) {
+        closeProdakDropdown();
         document.getElementById('editAddress').value = '';
         document.getElementById('editProduct').value = '';
         document.getElementById('editQty').value = '';
@@ -1873,6 +1932,7 @@
 
       function closeCellModal() {
         stopCamera();
+        closeProdakDropdown();
         document.getElementById('cellEditModal').classList.remove('open');
         document.getElementById('cellModalBox').classList.remove('fullscreen-input');
         const activeIsHome = !document.getElementById('viewHome').classList.contains('hidden');
@@ -2254,51 +2314,10 @@
 
         document.getElementById('syncStatusLamp').addEventListener('click', () => Promise.allSettled([syncSupabaseProdak(), pullSlotsSupabase(), pullLocksSupabase(), pullTransfersSupabase()]).then(() => refreshSyncBadge()));
         document.querySelectorAll('[data-clear-focus]').forEach((btn) => btn.addEventListener('click', () => { const cs = btn.dataset.clearFocus; focusedRacks[cs] = []; applyRackFocus(cs); }));
-        document.addEventListener('click', (e) => { const unfocusBtn = e.target.closest('[data-unfocus-rack]'); if (unfocusBtn) { const cs = unfocusBtn.dataset.unfocusCs, rack = unfocusBtn.dataset.unfocusRack; focusedRacks[cs] = focusedRacks[cs].filter((r) => r !== rack); applyRackFocus(cs); } });
-
-        document.getElementById('activityLogToggle').addEventListener('click', () => { const c = document.getElementById('activityLogCard'), open = !c.classList.contains('open'); c.classList.toggle('open', open); document.getElementById('activityLogIcon').textContent = open ? '−' : '+'; });
-        document.getElementById('logTypeFilter').addEventListener('change', renderLogs);
-        document.getElementById('logShiftFilter').addEventListener('change', renderLogs);
-
-        document.getElementById('prodakKebabBtn').addEventListener('click', (e) => { e.stopPropagation(); const pop = document.getElementById('prodakPopover'), willOpen = !pop.classList.contains('open'); closeAllPopovers(); pop.classList.toggle('open', willOpen); if (willOpen && document.getElementById('prodakEditIndex').value === '-1') document.getElementById('prodakNameInput').focus(); });
-        document.getElementById('tabProdakSingle').addEventListener('click', () => { document.getElementById('tabProdakSingle').classList.add('active'); document.getElementById('tabProdakBulk').classList.remove('active'); document.getElementById('prodakForm').classList.remove('hidden'); document.getElementById('prodakBulkPanel').classList.add('hidden'); });
-        document.getElementById('tabProdakBulk').addEventListener('click', () => { document.getElementById('tabProdakBulk').classList.add('active'); document.getElementById('tabProdakSingle').classList.remove('active'); document.getElementById('prodakBulkPanel').classList.remove('hidden'); document.getElementById('prodakForm').classList.add('hidden'); });
-
-        document.getElementById('prodakBulkSaveBtn').addEventListener('click', () => {
-          const lines = document.getElementById('prodakBulkInput').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean); if (!lines.length) return;
-          const added = [];
-          lines.forEach((line) => {
-            const parts = parseCsvLine(line), name = String(parts[0] || '').trim(), weight = Math.max(0, Number(parts[1]) || 0); if (!name) return;
-            const existingIdx = prodakList.findIndex((p) => p.nama_barang.toLowerCase() === name.toLowerCase()), prev = existingIdx >= 0 ? prodakList[existingIdx] : null;
-            const item = { id: prev ? prev.id : null, nama_barang: name, berat_kg: weight, jenis: prev ? prev.jenis : '' };
-            if (existingIdx >= 0) prodakList[existingIdx] = item; else prodakList.push(item); added.push(item);
-          });
-          document.getElementById('prodakBulkInput').value = ''; saveAll(); syncProductDatalist(); renderProdakTable(); showToast(`${added.length} prodak massal disimpan.`); added.forEach((item) => upsertProdukSupabase(item));
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('.rack-toolbar') && !e.target.closest('#prodakPopover') && !e.target.closest('#prodakKebabBtn') && !e.target.closest('[data-edit-prodak]')) closeAllPopovers();
+          if (!e.target.closest('#prodakComboWrap')) closeProdakDropdown();
         });
-
-        document.getElementById('prodakForm').addEventListener('submit', (e) => {
-          e.preventDefault(); const name = document.getElementById('prodakNameInput').value.trim(), weight = Math.max(0, Number(document.getElementById('prodakWeightInput').value) || 0), editIdx = parseInt(document.getElementById('prodakEditIndex').value, 10);
-          if (!name) return;
-          let oldName = '', savedItem;
-          if (!Number.isNaN(editIdx) && editIdx >= 0 && prodakList[editIdx]) { const prev = prodakList[editIdx]; oldName = prev.nama_barang; savedItem = { id: prev.id ?? null, nama_barang: name, berat_kg: weight, jenis: prev.jenis || '' }; prodakList[editIdx] = savedItem; showToast('Prodak diperbarui.'); }
-          else { savedItem = { id: null, nama_barang: name, berat_kg: weight, jenis: '' }; prodakList.push(savedItem); showToast('Prodak ditambahkan.'); }
-          resetProdakForm(); document.getElementById('prodakPopover').classList.remove('open'); saveAll(); syncProductDatalist(); renderProdakTable(); upsertProdukSupabase(savedItem, oldName);
-        });
-        document.getElementById('prodakCancelBtn').addEventListener('click', () => { resetProdakForm(); document.getElementById('prodakPopover').classList.remove('open'); });
-
-        document.getElementById('prodakTableBody').addEventListener('click', (e) => {
-          const editBtn = e.target.closest('[data-edit-prodak]');
-          if (editBtn) { const idx = parseInt(editBtn.dataset.editProdak, 10), item = prodakList[idx]; if (!item) return; document.getElementById('prodakEditIndex').value = String(idx); document.getElementById('prodakNameInput').value = item.nama_barang; document.getElementById('prodakWeightInput').value = Number(item.berat_kg || 0).toFixed(2); document.getElementById('prodakSubmitBtn').textContent = 'Update'; document.getElementById('prodakCancelBtn').classList.remove('hidden'); document.getElementById('tabProdakSingle').click(); document.getElementById('prodakPopover').classList.add('open'); document.getElementById('prodakNameInput').focus(); return; }
-          const delBtn = e.target.closest('[data-del-prodak]');
-          if (delBtn) { const idx = parseInt(delBtn.dataset.delProdak, 10); if (!window.confirm('Hapus prodak ini?')) return; const removed = prodakList[idx]; prodakList.splice(idx, 1); if (parseInt(document.getElementById('prodakEditIndex').value, 10) === idx) resetProdakForm(); saveAll(); syncProductDatalist(); renderProdakTable(); showToast('Prodak dihapus.'); if (removed) deleteProdukSupabase(removed.nama_barang); }
-        });
-
-        document.querySelectorAll('[data-mode-rack]').forEach((group) => {
-          const cs = group.dataset.modeCs, rack = group.dataset.modeRack, slug = csSlug(cs), card = document.getElementById(`rackCard${slug}${rack}`), legend = document.getElementById(`heatmapLegend${slug}${rack}`);
-          group.querySelectorAll('.mode-btn').forEach((btn) => btn.addEventListener('click', () => { const mode = btn.dataset.mode; rackState[cs][rack].mode = mode; group.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b === btn)); card.classList.remove('mode-normal', 'mode-detail', 'mode-heatmap'); card.classList.add(`mode-${mode}`); legend.classList.toggle('open', mode === 'heatmap'); }));
-        });
-
-        document.addEventListener('click', (e) => { if (!e.target.closest('.rack-toolbar') && !e.target.closest('#prodakPopover') && !e.target.closest('#prodakKebabBtn') && !e.target.closest('[data-edit-prodak]')) closeAllPopovers(); });
         document.querySelectorAll('[data-kebab-rack]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); const pop = document.getElementById(`kebabPopover${csSlug(b.dataset.kebabCs)}${b.dataset.kebabRack}`); const willOpen = !pop.classList.contains('open'); closeAllPopovers(); pop.classList.toggle('open', willOpen); }));
         document.querySelectorAll('[data-toggle-filter-rack]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); document.getElementById(`filterSub${csSlug(b.dataset.toggleFilterCs)}${b.dataset.toggleFilterRack}`).classList.toggle('open'); }));
         document.querySelectorAll('[data-toggle-download-rack]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); document.getElementById(`downloadSub${csSlug(b.dataset.toggleDownloadCs)}${b.dataset.toggleDownloadRack}`).classList.toggle('open'); }));
@@ -2337,7 +2356,21 @@
         document.getElementById('captureScanBtn').addEventListener('click', () => { const video = document.getElementById('cameraVideo'), canvas = document.getElementById('cameraCanvas'); if (!cameraReady || !video.videoWidth) { document.getElementById('ocrStatusText').textContent = 'Menyiapkan frame kamera, tunggu sebentar...'; return; } canvas.width = video.videoWidth; canvas.height = video.videoHeight; canvas.getContext('2d').drawImage(video, 0, 0); runOcrOnSource(canvas); });
         document.getElementById('scanFileInput').addEventListener('change', (e) => { const file = e.target.files[0]; if (!file) return; document.getElementById('cameraScanBox').classList.add('open'); runOcrOnSource(file); e.target.value = ''; });
 
-        document.getElementById('editProduct').addEventListener('input', syncOutputAddressDatalist);
+        const editProductInput = document.getElementById('editProduct');
+        editProductInput.addEventListener('focus', () => renderProdakDropdown(editProductInput.value));
+        editProductInput.addEventListener('click', () => renderProdakDropdown(editProductInput.value));
+        editProductInput.addEventListener('input', (e) => {
+          renderProdakDropdown(e.target.value);
+          syncOutputAddressDatalist();
+        });
+        document.getElementById('prodakDropdown').addEventListener('mousedown', (e) => {
+          const opt = e.target.closest('[data-prodak-value]');
+          if (!opt) return;
+          e.preventDefault();
+          editProductInput.value = opt.dataset.prodakValue || '';
+          closeProdakDropdown();
+          syncOutputAddressDatalist();
+        });
         document.getElementById('editCs').addEventListener('change', syncOutputAddressDatalist);
 
         document.getElementById('editBatchDateToggle').addEventListener('change', (e) => { setBatchDateOverrideEnabled(e.target.checked); updateEditBatchPreview(); });
