@@ -159,7 +159,6 @@
     }
     .cute-mascot, .notice-board { display: none; }
 
-    /* Dashboard KPI tipis */
     .dash-kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .dash-kpi-card {
       background: rgba(9, 15, 26, 0.88);
@@ -174,7 +173,6 @@
     .dash-kpi-val { font-size: 20px; font-weight: 950; color: #f8fafc; font-variant-numeric: tabular-nums; }
     .dash-kpi-sub { font-size: 10px; font-weight: 700; color: #7dd3fc; }
 
-    /* Dashboard grafik Input vs Output per shift (Hari Ini & H-1) */
     .dash-grid { display: grid; grid-template-columns: 1fr; gap: 14px; width: 100%; }
     .dash-chart-card {
       background: rgba(9, 15, 26, 0.88);
@@ -205,7 +203,6 @@
     .dash-bar-fill-out { height: 100%; background: #f59e0b; border-radius: 999px; transition: width 0.25s ease; }
     .dash-bar-val { min-width: 38px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; color: #f8fafc; }
 
-    /* Kartu info pasif CS 2A & CS 2B (tanpa akses cepat) */
     .dash-rooms-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
     .dash-room-card {
       background: rgba(9, 15, 26, 0.82);
@@ -219,7 +216,6 @@
     .dash-room-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 900; color: #7dd3fc; }
     .dash-room-meta { font-size: 11px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
 
-    /* Catatan serah terima ringkas yang bisa diciutkan */
     .handover-box {
       background: rgba(9, 15, 26, 0.82);
       border: 1px solid rgba(56, 189, 248, 0.22);
@@ -262,7 +258,6 @@
     .choice-card h3 { margin: 0; font-size: 18px; font-weight: 900; color: #0369a1; }
     .choice-card p { margin: 0; font-size: 12px; color: #475569; }
 
-    /* Panel putih untuk Layout, Barang Pindah, Verifikasi Loading, Master, Prodak */
     .panel-card { background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 18px; overflow: visible; box-shadow: 0 6px 20px rgba(15,23,42,0.08); }
     .panel-head { position: relative; background: linear-gradient(90deg, #060a12 0%, #0d2238 100%); color: #f0f9ff; padding: 14px 18px; border-bottom: 2px solid #38bdf8; border-radius: 18px 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .panel-title { margin: 0; font-size: 16px; font-weight: 800; color: #7dd3fc; }
@@ -281,7 +276,6 @@
       white-space: nowrap;
     }
 
-    /* Verifikasi Loading grid & responsif desktop */
     .loading-toolbar-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px 12px; }
     .loading-items-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .loading-item-box { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; position: relative; }
@@ -309,7 +303,6 @@
       .one-line-table th, .one-line-table td { padding: 6px 9px; font-size: 12px; }
     }
 
-    /* Barang Pindah */
     .pindah-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; }
     .pindah-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .pindah-cell-chip { padding: 5px 10px; border-radius: 9px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 11px; font-weight: 800; cursor: pointer; }
@@ -402,7 +395,6 @@
     .btn-danger-soft { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
     .btn-scan { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; min-height: 28px; padding: 3px 9px; font-size: 11px; }
 
-    /* Rak CS 2B & CS 2A */
     .rack-card { position: relative; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; overflow: visible; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(15,23,42,0.06); }
     .rack-card.is-hidden-focus { display: none; }
     .rack-header-wrap { border-radius: 16px 16px 0 0; padding: 12px 16px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -419,7 +411,22 @@
     .rack-body { padding: 12px; background: #ffffff; border-radius: 0 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
     .rack-card.collapsed .rack-body { display: none; }
 
-    .rack-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; position: relative; }
+    .rack-toolbar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: relative; }
+    .rack-toolbar-main { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .rack-toolbar-actions { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .rack-toolbar-actions .bulk-select-btn { flex: 1; justify-content: center; min-height: 40px; }
+    .rack-toolbar .view-mode-group { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .rack-toolbar .mode-btn { text-align: center; padding: 8px 6px; }
+    .rack-toolbar .kebab-btn { width: 42px; height: 42px; flex-shrink: 0; }
+    @media (min-width: 768px) {
+      .rack-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
+      .rack-toolbar-main { flex-direction: row; align-items: center; width: auto; }
+      .rack-toolbar-actions { width: auto; }
+      .rack-toolbar-actions .bulk-select-btn { flex: initial; min-height: 36px; }
+      .rack-toolbar .view-mode-group { display: inline-flex; width: auto; }
+      .rack-toolbar .mode-btn { padding: 7px 12px; }
+    }
+
     .view-mode-group { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 12px; border: 1px solid #cbd5e1; }
     .mode-btn { border: 0; background: transparent; color: #0f172a; font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
     .mode-btn.active { background: #0284c7; color: #ffffff; }
@@ -492,7 +499,6 @@
     .rack-card.mode-heatmap .slot-low { background: #d97706; border-color: #b45309; color: #fff; }
     .rack-card.mode-heatmap .slot-filled { background: #0284c7; border-color: #0369a1; color: #fff; }
 
-    /* Bar mengambang output massal */
     .bulk-float-bar {
       position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 52;
       background: #090f1a; color: #f8fafc; border: 1.5px solid #f59e0b;
@@ -501,7 +507,6 @@
     }
     .bulk-float-bar.open { display: flex; }
 
-    /* Modal */
     .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.55); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
     .modal-box { width: 100%; max-width: 520px; max-height: 94vh; overflow-y: auto; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 16px; box-shadow: 0 20px 44px rgba(15,23,42,0.28); }
@@ -523,24 +528,6 @@
     .toast { position: fixed; right: 16px; bottom: 16px; z-index: 80; background: #090f1a; color: #7dd3fc; border: 1px solid #38bdf8; padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; display: none; max-width: 90vw; }
     .hidden { display: none !important; }
 
-    /* Toolbar Layout rapi di mobile & desktop */
-    .rack-toolbar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: relative; }
-    .rack-toolbar-main { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-    .rack-toolbar-actions { display: flex; align-items: center; gap: 8px; width: 100%; }
-    .rack-toolbar-actions .bulk-select-btn { flex: 1; justify-content: center; min-height: 40px; }
-    .rack-toolbar .view-mode-group { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
-    .rack-toolbar .mode-btn { text-align: center; padding: 8px 6px; }
-    .rack-toolbar .kebab-btn { width: 42px; height: 42px; flex-shrink: 0; }
-    @media (min-width: 768px) {
-      .rack-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
-      .rack-toolbar-main { flex-direction: row; align-items: center; width: auto; }
-      .rack-toolbar-actions { width: auto; }
-      .rack-toolbar-actions .bulk-select-btn { flex: initial; min-height: 36px; }
-      .rack-toolbar .view-mode-group { display: inline-flex; width: auto; }
-      .rack-toolbar .mode-btn { padding: 7px 12px; }
-    }
-
-    /* Kartu pratinjau isi cell */
     .cell-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .cell-preview-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
     .cell-preview-item.full { grid-column: 1 / -1; }
@@ -552,7 +539,6 @@
     .cell-preview-badge.empty { background: #e2e8f0; color: #475569; }
     .cell-preview-log { border-top: 1px solid #e2e8f0; padding-top: 8px; display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; }
 
-    /* Input/Output Massal */
     .bulk-io-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; }
     .bulk-io-area { width: 100%; min-height: 130px; border-radius: 10px; border: 1.5px solid #94a3b8; background: #ffffff; color: #0f172a; padding: 10px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; line-height: 1.45; }
     .bulk-io-area:focus { outline: none; border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2,132,199,0.18); }
@@ -742,7 +728,7 @@
         <div class="panel-head">
           <div>
             <h2 class="panel-title">INPUT / OUTPUT MASSAL</h2>
-            <span class="panel-sub">Tempel cepat dari catatan manual &bull; Urutan kolom fleksibel / deteksi otomatis &bull; Verifikasi sebelum simpan</span>
+            <span class="panel-sub">Tempel cepat dari catatan manual &bull; Verifikasi sebelum simpan</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-neutral btn-sm" type="button" data-back-target="home">&larr; Dashboard</button>
@@ -789,11 +775,11 @@
             <table class="one-line-table">
               <thead>
                 <tr>
-                  <th>Pilih</th><th>#</th><th>CS</th><th>Alamat</th><th>Nama Barang</th><th>Kode Produksi</th><th>Kat</th><th>Qty</th><th>Status</th>
+                  <th>Pilih</th><th>#</th><th>CS</th><th>Alamat</th><th>Nama Barang</th><th>Kode Produksi</th><th>Kat</th><th>Qty</th><th>Status</th><th>Aksi</th>
                 </tr>
               </thead>
               <tbody id="bulkIoTableBody">
-                <tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada data. Tempel catatan lalu klik Cek &amp; Susun Tabel.</td></tr>
+                <tr><td colspan="10" style="text-align:center;color:#64748b;">Belum ada data. Tempel catatan lalu klik Cek &amp; Susun Tabel.</td></tr>
               </tbody>
             </table>
           </div>
@@ -1023,6 +1009,59 @@
         <div id="cs2bRacksWrap"></div>
       </section>
     </main>
+  </div>
+
+  <!-- Modal Edit Baris Input/Output Massal -->
+  <div id="bulkRowEditModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <strong>Edit Baris Massal</strong>
+        <button id="closeBulkRowModalBtn" class="btn btn-neutral" style="padding:4px 9px;" type="button">&times;</button>
+      </div>
+      <form id="bulkRowEditForm" class="modal-body">
+        <input id="bioEditIdx" type="hidden" value="-1" />
+        <div class="field-grid-2">
+          <div>
+            <label class="field-label" for="bioEditCs">CS</label>
+            <select id="bioEditCs" class="field-select">
+              <option value="CS 2B">CS 2B</option>
+              <option value="CS 2A">CS 2A</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="bioEditAddr">Alamat / CELL</label>
+            <input id="bioEditAddr" class="field-input" type="text" placeholder="Contoh: D2.63" />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="bioEditName">Nama Barang</label>
+          <input id="bioEditName" class="field-input" list="prodakCatalogDatalist" type="text" placeholder="Pilih atau ketik nama barang..." />
+        </div>
+        <div class="field-grid-3">
+          <div>
+            <label class="field-label" for="bioEditCode">Kode Produksi</label>
+            <input id="bioEditCode" class="field-input" type="text" placeholder="Contoh: QL23A01AA0" />
+          </div>
+          <div>
+            <label class="field-label" for="bioEditKat">Kategori (Kat)</label>
+            <select id="bioEditKat" class="field-select">
+              <option value="">-- Pilih --</option>
+              <option value="Karung">Karung</option>
+              <option value="Bok">Bok</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="bioEditQty">Qty</label>
+            <input id="bioEditQty" class="field-input" type="number" min="1" step="1" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button id="bioEditSaveCatalogBtn" class="btn btn-neutral" type="button">Simpan &amp; + Katalog</button>
+          <button id="cancelBulkRowModalBtn" class="btn btn-neutral" type="button">Batal</button>
+          <button class="btn btn-sky" type="submit">Terapkan</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Bar Mengambang Mode Pilih Output Massal -->
@@ -1855,7 +1894,7 @@
             const name = String(r.nama_barang || '').trim(); if (!name) return;
             const key = name.toLowerCase(), weight = extractWeight(r), jenis = r.jenis ? String(r.jenis).trim() : '';
             if (!byName.has(key)) { const item = { id: r.id ?? null, nama_barang: name, berat_kg: weight, jenis }; byName.set(key, item); prodakList.push(item); }
-            else { const existing = byName.get(key); if (r.id != null) existing.id = r.id; if (jenis && !existing.jenis) existing.jenis = jenis; }
+            else { const existing = byName.get(key); if (r.id != null) existing.id = r.id; if (weight > 0 && !existing.berat_kg) existing.berat_kg = weight; if (jenis && !existing.jenis) existing.jenis = jenis; }
           });
           saveAll(); syncProductDatalist(); renderProdakTable(); sbSyncState.prodakOk = true; sbSyncState.lastError = ''; refreshSyncBadge();
         } catch (err) { sbSyncState.prodakOk = false; reportSbError('pull prodak', err); }
@@ -2767,7 +2806,6 @@
       function closeAllPopovers() { document.querySelectorAll('.rack-kebab-popover.open, .kebab-filter-sub.open, .kebab-download-sub.open, .prodak-popover.open').forEach((el) => el.classList.remove('open')); }
       function resetProdakForm() { document.getElementById('prodakEditIndex').value = '-1'; document.getElementById('prodakNameInput').value = ''; document.getElementById('prodakWeightInput').value = ''; document.getElementById('prodakSubmitBtn').textContent = 'Simpan'; document.getElementById('prodakCancelBtn').classList.add('hidden'); }
 
-      /* === Kartu Pratinjau Isi Cell === */
       let previewSlotKey = '';
       function openCellPreviewModal(slotKey) {
         const slot = slotsData[slotKey];
@@ -2801,8 +2839,15 @@
         document.getElementById('cellPreviewModal').classList.remove('open');
       }
 
-      /* === Input / Output Massal (Urutan Kolom Fleksibel, -II- Berbasis Risiko & Saran Katalog) === */
+      /* === Input / Output Massal === */
       let bulkIoRows = [];
+
+      function getKategoriByWeight(matchedProd) {
+        if (!matchedProd) return '';
+        const w = Number(matchedProd.berat_kg);
+        if (!Number.isFinite(w) || w < 0) return '';
+        return w <= 15 ? 'Bok' : 'Karung';
+      }
 
       function isRepeatToken(val) {
         const t = String(val || '').trim().toLowerCase();
@@ -2851,10 +2896,12 @@
         if (/^(CS\s*2[AB]|2[AB])$/i.test(raw)) return { type: 'cs', val: raw };
         const upper = raw.toUpperCase().replace(/\s+/g, '');
         if (/^[A-G][1-5]\.\d{1,3}$/.test(upper)) return { type: 'addr', val: upper };
-        if (/^(KARUNG|K)$/i.test(raw)) return { type: 'kat', val: 'Karung' };
-        if (/^(BOK|BOX|B)$/i.test(raw)) return { type: 'kat', val: 'Bok' };
+        if (/^(KARUNG|K|\(K\))$/i.test(raw)) return { type: 'kat', val: 'Karung' };
+        if (/^(BOK|BOX|B|\(B\)|\(BOX\))$/i.test(raw)) return { type: 'kat', val: 'Bok' };
         if (/^\d+$/.test(raw)) return { type: 'qty', val: parseInt(raw, 10) };
-        if (/^[A-Z0-9]{6,12}$/.test(upper) && /(A01AA0|A01AB0|A01BB0)$/.test(upper)) return { type: 'code', val: upper };
+        if (/^[A-Z]{1,2}\d{1,2}[A-L]?(?:A01AA0|A01AB0|A01BB0)$/i.test(upper) || (/^[A-Z0-9]{6,14}$/.test(upper) && /(A01AA0|A01AB0|A01BB0|[0-9]{4,})$/.test(upper))) {
+          return { type: 'code', val: upper };
+        }
         return { type: 'name', val: raw };
       }
 
@@ -2866,7 +2913,6 @@
         const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
 
         let lastCs = '';
-        let lastKat = '';
         let lastCode = '';
         let lastName = '';
         const seenAddresses = new Set();
@@ -2905,24 +2951,20 @@
 
           if (isRepeatToken(csRaw)) {
             if (lastCs) csRaw = lastCs;
-            else { forceErr = 'KOSONG? (CS)'; }
+            else forceErr = 'KOSONG? (CS)';
           }
           const rowCs = normalizeCsToken(csRaw, defaultCs);
           if (csRaw && !forceErr) lastCs = rowCs;
 
-          if (isRepeatToken(kat)) {
-            if (lastKat) kat = lastKat;
-            else forceErr = forceErr || 'KOSONG? (Kat)';
-          }
           if (/^k$/i.test(kat)) kat = 'Karung';
           else if (/^(b|box|bok)$/i.test(kat)) kat = 'Bok';
-          if (kat && !isRepeatToken(kat)) lastKat = kat;
 
           if (isRepeatToken(code)) {
             if (lastCode) { code = lastCode; dupWarning = true; }
             else forceErr = forceErr || 'KOSONG? (Kode)';
           }
-          if (code && !isRepeatToken(code)) lastCode = compactCode(code);
+          const codeFromSource = Boolean(code && !isRepeatToken(code));
+          if (codeFromSource) lastCode = compactCode(code);
 
           if (isRepeatToken(name)) {
             if (lastName) { name = lastName; dupWarning = true; }
@@ -2937,16 +2979,27 @@
             qty = parseInt(String(qtyRaw || '').replace(/[^\d]/g, ''), 10) || 0;
           }
 
-          let addrDupFlag = false;
           if (isRepeatToken(addr)) {
             forceErr = forceErr || 'DUP_ALAMAT? (Cek manual)';
           }
 
           const parsedAddr = parseAddressInput(rowCs, addr);
           const normNameKey = normalizeProductKey(name);
-          const matchedProd = name ? prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase() || normalizeProductKey(p.nama_barang) === normNameKey) : null;
+          const matchedProd = name
+            ? prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase() || normalizeProductKey(p.nama_barang) === normNameKey)
+            : null;
           const suggestions = matchedProd ? [] : findCatalogSuggestions(name);
           const hasDoubt = /\?/.test(String(line));
+
+          const slot = parsedAddr ? slotsData[parsedAddr.key] : null;
+          const weightKat = getKategoriByWeight(matchedProd);
+          if (weightKat) kat = weightKat;
+          else if (!kat && slot && slot.kategori) kat = slot.kategori;
+          if (!kat && mode === 'input') kat = 'Karung';
+
+          const fallbackCode = buildProductionCode('A01AA0', new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+          const resolvedCode = compactCode(code || (slot && slot.kodeProduksi) || fallbackCode);
+          const codeIsDefault = !codeFromSource && !(slot && slot.kodeProduksi);
 
           let status = 'OK', cls = 'ok', ok = true;
           if (forceErr) { status = forceErr; cls = 'err'; ok = false; }
@@ -2955,27 +3008,19 @@
           else if (qty <= 0) { status = 'Qty harus > 0'; cls = 'err'; ok = false; }
           else {
             if (seenAddresses.has(parsedAddr.key)) {
-              addrDupFlag = true;
               status = 'Alamat ganda di batch';
               cls = 'warn';
               ok = false;
+            } else if (mode === 'input') {
+              if (!matchedProd) { status = name ? 'Perlu Cek Katalog' : 'Nama kosong'; cls = 'warn'; ok = false; }
+              else if (slot.produk && slot.produk.toLowerCase() !== matchedProd.nama_barang.toLowerCase()) { status = `Terisi: ${slot.produk}`; cls = 'err'; ok = false; }
+            } else {
+              if (!slot.produk || Number(slot.qty) <= 0) { status = 'Sel kosong'; cls = 'err'; ok = false; }
+              else if (qty > Number(slot.qty)) { status = `Stok kurang (${slot.qty})`; cls = 'err'; ok = false; }
+              else if (!name) name = slot.produk;
             }
-            const slot = slotsData[parsedAddr.key];
-            if (ok) {
-              if (mode === 'input') {
-                if (!matchedProd) { status = name ? 'Perlu Cek Katalog' : 'Nama kosong'; cls = 'warn'; ok = false; }
-                else if (slot.produk && slot.produk.toLowerCase() !== matchedProd.nama_barang.toLowerCase()) { status = `Terisi: ${slot.produk}`; cls = 'err'; ok = false; }
-                if (!kat) kat = slot.kategori || 'Karung';
-              } else {
-                if (!slot.produk || Number(slot.qty) <= 0) { status = 'Sel kosong'; cls = 'err'; ok = false; }
-                else if (qty > Number(slot.qty)) { status = `Stok kurang (${slot.qty})`; cls = 'err'; ok = false; }
-                else if (!name) { name = slot.produk; }
-                if (!kat) kat = slot.kategori || '-';
-                if (!code) code = compactCode(slot.kodeProduksi || '');
-              }
-            }
-            if (ok && (dupWarning || hasDoubt)) {
-              status = hasDoubt ? 'Tulisan ragu (?)' : 'Cek [DUP]';
+            if (ok && (dupWarning || hasDoubt || codeIsDefault)) {
+              status = codeIsDefault ? 'Kode bawaan (cek)' : (hasDoubt ? 'Tulisan ragu (?)' : 'Cek [DUP]');
               cls = 'warn';
               ok = false;
             }
@@ -2986,13 +3031,15 @@
           bulkIoRows.push({
             selected: ok, ok, status, cls, cs: rowCs, mode,
             rawName: name,
-            addr: parsedAddr ? parsedAddr.id : addr, key: parsedAddr ? parsedAddr.key : '', rack: parsedAddr ? parsedAddr.rack : '',
+            addr: parsedAddr ? parsedAddr.id : addr,
+            key: parsedAddr ? parsedAddr.key : '',
+            rack: parsedAddr ? parsedAddr.rack : '',
             produk: matchedProd ? matchedProd.nama_barang : name,
             matchedCatalog: Boolean(matchedProd),
             suggestions,
-            addrDupFlag,
-            kodeProduksi: compactCode(code || buildProductionCode('A01AA0', new Date().getFullYear(), new Date().getMonth(), new Date().getDate())),
-            kategori: kat, qty
+            kodeProduksi: resolvedCode,
+            kategori: kat,
+            qty
           });
         });
         renderBulkIoTable();
@@ -3002,12 +3049,28 @@
         const r = bulkIoRows[idx];
         if (!r) return;
         const parsedAddr = parseAddressInput(r.cs, r.addr);
-        const matchedProd = r.produk ? prodakList.find((p) => p.nama_barang.toLowerCase() === r.produk.toLowerCase()) : null;
+        r.addr = parsedAddr ? parsedAddr.id : r.addr;
+        r.key = parsedAddr ? parsedAddr.key : '';
+        r.rack = parsedAddr ? parsedAddr.rack : '';
+        r.kodeProduksi = compactCode(r.kodeProduksi || '');
+
+        const matchedProd = r.produk
+          ? prodakList.find((p) => p.nama_barang.toLowerCase() === r.produk.toLowerCase() || normalizeProductKey(p.nama_barang) === normalizeProductKey(r.produk))
+          : null;
         r.matchedCatalog = Boolean(matchedProd);
         r.suggestions = matchedProd ? [] : findCatalogSuggestions(r.produk);
+
+        if (matchedProd) {
+          const autoKat = getKategoriByWeight(matchedProd);
+          if (autoKat) r.kategori = autoKat;
+        }
+
         if (!parsedAddr) { r.status = 'Alamat tidak valid'; r.cls = 'err'; r.ok = false; r.selected = false; return; }
         if (isCellLocked(r.cs, parsedAddr.rack)) { r.status = 'CELL terkunci'; r.cls = 'err'; r.ok = false; r.selected = false; return; }
+        if (!r.kategori) { r.status = 'Kat kosong'; r.cls = 'warn'; r.ok = false; r.selected = false; return; }
+        if (!r.kodeProduksi) { r.status = 'Kode kosong'; r.cls = 'warn'; r.ok = false; r.selected = false; return; }
         if (r.qty <= 0) { r.status = 'Qty harus > 0'; r.cls = 'err'; r.ok = false; r.selected = false; return; }
+
         const slot = slotsData[parsedAddr.key];
         if (r.mode === 'input') {
           if (!matchedProd) { r.status = 'Perlu Cek Katalog'; r.cls = 'warn'; r.ok = false; r.selected = false; return; }
@@ -3026,7 +3089,7 @@
         const tbody = document.getElementById('bulkIoTableBody');
         if (!tbody) return;
         if (!bulkIoRows.length) {
-          tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">Belum ada data. Tempel catatan lalu klik Cek &amp; Susun Tabel.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;">Belum ada data. Tempel catatan lalu klik Cek &amp; Susun Tabel.</td></tr>';
           document.getElementById('bulkIoSummary').textContent = '0 baris siap diproses';
           return;
         }
@@ -3034,37 +3097,61 @@
         tbody.innerHTML = bulkIoRows.map((r, i) => {
           if (r.selected && r.ok) okCount++;
           let prodCell = escapeHtml(r.produk || '-');
-          if (!r.matchedCatalog && r.mode === 'input' && r.produk) {
+          if (!r.matchedCatalog && r.mode === 'input') {
             const opts = (r.suggestions || []).map((s) => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)} (${s.score}%)</option>`).join('');
             prodCell = `
-              <div style="display:flex;gap:4px;align-items:center;">
-                <select data-bio-sugg="${i}" class="cs-mini-select" style="max-width:170px;">
-                  <option value="">Saran katalog...</option>
-                  ${opts}
-                </select>
+              <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                <input type="text" data-bio-name="${i}" value="${escapeHtml(r.produk || '')}" class="cs-mini-select" style="max-width:150px;" placeholder="Nama barang..." />
+                ${opts ? `<select data-bio-sugg="${i}" class="cs-mini-select" style="max-width:140px;"><option value="">Saran...</option>${opts}</select>` : ''}
                 <button type="button" class="btn btn-xs btn-neutral" data-bio-add-prod="${i}">+ Katalog</button>
               </div>
             `;
           }
+          const katSelect = `
+            <select data-bio-kat="${i}" class="cs-mini-select">
+              <option value="" ${!r.kategori ? 'selected' : ''}>-</option>
+              <option value="Karung" ${r.kategori === 'Karung' ? 'selected' : ''}>Karung</option>
+              <option value="Bok" ${r.kategori === 'Bok' ? 'selected' : ''}>Bok</option>
+            </select>
+          `;
           return `<tr>
             <td><input type="checkbox" data-bio-sel="${i}" ${r.selected && r.ok ? 'checked' : ''} ${!r.ok ? 'disabled' : ''} /></td>
             <td>${i + 1}</td>
             <td>${escapeHtml(r.cs)}</td>
             <td><strong>${escapeHtml(r.addr || '-')}</strong></td>
             <td>${prodCell}</td>
-            <td>${escapeHtml(r.kodeProduksi || '-')}</td>
-            <td>${escapeHtml(r.kategori || '-')}</td>
+            <td><input type="text" data-bio-code="${i}" value="${escapeHtml(r.kodeProduksi || '')}" class="loading-cell-input" style="width:110px;" /></td>
+            <td>${katSelect}</td>
             <td>${r.qty}</td>
             <td><span class="bulk-io-status ${r.cls}">${escapeHtml(r.status)}</span></td>
+            <td><button type="button" class="btn btn-xs btn-sky" data-bio-edit="${i}">Edit</button></td>
           </tr>`;
         }).join('');
         document.getElementById('bulkIoSummary').textContent = `${okCount} dari ${bulkIoRows.length} baris siap diproses`;
+      }
+
+      function openBulkRowEditModal(idx) {
+        const r = bulkIoRows[idx];
+        if (!r) return;
+        document.getElementById('bioEditIdx').value = String(idx);
+        document.getElementById('bioEditCs').value = r.cs || 'CS 2B';
+        document.getElementById('bioEditAddr').value = r.addr || '';
+        document.getElementById('bioEditName').value = r.produk || '';
+        document.getElementById('bioEditCode').value = r.kodeProduksi || '';
+        document.getElementById('bioEditKat').value = r.kategori || '';
+        document.getElementById('bioEditQty').value = String(r.qty || 1);
+        document.getElementById('bulkRowEditModal').classList.add('open');
+      }
+
+      function closeBulkRowEditModal() {
+        document.getElementById('bulkRowEditModal').classList.remove('open');
       }
 
       function bindEvents() {
         window.addEventListener('popstate', () => {
           handlingPopstate = true;
           try {
+            if (document.getElementById('bulkRowEditModal').classList.contains('open')) { closeBulkRowEditModal(); return; }
             if (document.getElementById('accessPassModal').classList.contains('open')) { document.getElementById('accessPassModal').classList.remove('open'); return; }
             if (document.getElementById('accessControlModal').classList.contains('open')) { document.getElementById('accessControlModal').classList.remove('open'); return; }
             if (document.getElementById('bulkOutputModal').classList.contains('open')) { document.getElementById('bulkOutputModal').classList.remove('open'); return; }
@@ -3083,7 +3170,6 @@
 
         window.addEventListener('beforeunload', (e) => { e.preventDefault(); e.returnValue = ''; });
 
-        /* Cell Preview Modal */
         document.getElementById('closeCellPreviewBtn').addEventListener('click', closeCellPreviewModal);
         document.getElementById('cpCloseBtn').addEventListener('click', closeCellPreviewModal);
         document.getElementById('cpEditBtn').addEventListener('click', () => {
@@ -3099,6 +3185,9 @@
           bulkIoRows = [];
           renderBulkIoTable();
         });
+        document.getElementById('closeBulkRowModalBtn').addEventListener('click', closeBulkRowEditModal);
+        document.getElementById('cancelBulkRowModalBtn').addEventListener('click', closeBulkRowEditModal);
+
         document.getElementById('bulkIoTableBody').addEventListener('change', (e) => {
           const cb = e.target.closest('[data-bio-sel]');
           if (cb) {
@@ -3115,22 +3204,90 @@
               revalidateBulkIoRow(idx);
               renderBulkIoTable();
             }
+            return;
+          }
+          const katSel = e.target.closest('[data-bio-kat]');
+          if (katSel) {
+            const idx = parseInt(katSel.dataset.bioKat, 10);
+            if (bulkIoRows[idx]) {
+              bulkIoRows[idx].kategori = katSel.value;
+              revalidateBulkIoRow(idx);
+              renderBulkIoTable();
+            }
+            return;
+          }
+          const codeInp = e.target.closest('[data-bio-code]');
+          if (codeInp) {
+            const idx = parseInt(codeInp.dataset.bioCode, 10);
+            if (bulkIoRows[idx]) {
+              bulkIoRows[idx].kodeProduksi = compactCode(codeInp.value);
+              revalidateBulkIoRow(idx);
+              renderBulkIoTable();
+            }
+            return;
+          }
+          const nameInp = e.target.closest('[data-bio-name]');
+          if (nameInp) {
+            const idx = parseInt(nameInp.dataset.bioName, 10);
+            if (bulkIoRows[idx]) {
+              bulkIoRows[idx].produk = nameInp.value.trim();
+              revalidateBulkIoRow(idx);
+              renderBulkIoTable();
+            }
           }
         });
+
         document.getElementById('bulkIoTableBody').addEventListener('click', (e) => {
+          const editBtn = e.target.closest('[data-bio-edit]');
+          if (editBtn) {
+            openBulkRowEditModal(parseInt(editBtn.dataset.bioEdit, 10));
+            return;
+          }
           const addBtn = e.target.closest('[data-bio-add-prod]');
           if (!addBtn) return;
           const idx = parseInt(addBtn.dataset.bioAddProd, 10);
           const r = bulkIoRows[idx];
           if (!r || !r.produk || r.mode !== 'input') return;
           const existing = prodakList.find((p) => p.nama_barang.toLowerCase() === r.produk.toLowerCase());
-          const item = existing || { id: null, nama_barang: r.produk, berat_kg: 0, jenis: '' };
+          const item = existing || { id: null, nama_barang: r.produk, berat_kg: 0, jenis: r.kategori || '' };
+          if (r.kategori && !item.jenis) item.jenis = r.kategori;
           if (!existing) prodakList.push(item);
           saveAll(); syncProductDatalist(); renderProdakTable(); upsertProdukSupabase(item);
           revalidateBulkIoRow(idx);
           renderBulkIoTable();
           showToast(`"${item.nama_barang}" ditambahkan ke katalog Prodak.`);
         });
+
+        document.getElementById('bulkRowEditForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const idx = parseInt(document.getElementById('bioEditIdx').value, 10);
+          const r = bulkIoRows[idx];
+          if (!r) return;
+          r.cs = document.getElementById('bioEditCs').value;
+          r.addr = document.getElementById('bioEditAddr').value.trim().toUpperCase();
+          r.produk = document.getElementById('bioEditName').value.trim();
+          r.kodeProduksi = compactCode(document.getElementById('bioEditCode').value);
+          r.kategori = document.getElementById('bioEditKat').value;
+          r.qty = Math.max(1, parseInt(document.getElementById('bioEditQty').value, 10) || 1);
+          revalidateBulkIoRow(idx);
+          renderBulkIoTable();
+          closeBulkRowEditModal();
+          showToast(`Baris #${idx + 1} diperbarui.`);
+        });
+
+        document.getElementById('bioEditSaveCatalogBtn').addEventListener('click', async () => {
+          const name = document.getElementById('bioEditName').value.trim();
+          const kat = document.getElementById('bioEditKat').value;
+          if (!name) return;
+          const existing = prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase());
+          const item = existing || { id: null, nama_barang: name, berat_kg: 0, jenis: kat || '' };
+          if (kat) item.jenis = kat;
+          if (!existing) prodakList.push(item);
+          saveAll(); syncProductDatalist(); renderProdakTable();
+          await upsertProdukSupabase(item);
+          document.getElementById('bulkRowEditForm').requestSubmit();
+        });
+
         document.getElementById('bulkIoExecBtn').addEventListener('click', () => {
           const ready = bulkIoRows.filter((r) => r.selected && r.ok && r.key && slotsData[r.key]);
           if (!ready.length) { showToast('Tidak ada baris siap untuk diproses.'); return; }
@@ -3139,11 +3296,13 @@
             const slot = slotsData[r.key];
             if (!slot) return;
             if (r.mode === 'input') {
+              const matchedProd = prodakList.find((p) => p.nama_barang.toLowerCase() === r.produk.toLowerCase());
+              const usedKat = r.kategori || getKategoriByWeight(matchedProd) || slot.kategori || 'Karung';
               slot.produk = r.produk;
               slot.kodeProduksi = r.kodeProduksi;
-              slot.kategori = r.kategori || 'Karung';
+              slot.kategori = usedKat;
               slot.qty = (Number(slot.qty) || 0) + r.qty;
-              addLog(slot.cs, slot.rack, 'input', slot.id, r.produk, r.qty, r.kodeProduksi, slot.kategori);
+              addLog(slot.cs, slot.rack, 'input', slot.id, r.produk, r.qty, r.kodeProduksi, usedKat);
             } else {
               const nextQty = Math.max(0, (Number(slot.qty) || 0) - r.qty);
               const prod = slot.produk, kode = slot.kodeProduksi, kat = slot.kategori;
@@ -3249,256 +3408,323 @@
             if (newQty === 0) {
               const oldProd = slot.produk, oldKode = slot.kodeProduksi, oldKat = slot.kategori;
               slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = '';
-              addLog(slot.cs, slot.rack, 'output', slot.id, oldProd, -prevQty, oldKode, oldKat);
+              if (prevQty > 0) addLog(slot.cs, slot.rack, 'output', slot.id, oldProd, -prevQty, oldKode, oldKat);
             } else if (diff !== 0) {
               addLog(slot.cs, slot.rack, diff > 0 ? 'input' : 'output', slot.id, slot.produk, diff, slot.kodeProduksi, slot.kategori);
             }
+            if (Number(r.qtyDeal) > newQty) r.qtyDeal = newQty;
             r.stok = newQty;
-            if (r.qtyDeal > newQty) r.qtyDeal = newQty;
-            saveAll(); saveLoadingDraft(); upsertSlotSupabase(slot); renderLoadingTable();
+            saveAll(); upsertSlotSupabase(slot); saveLoadingDraft(); renderAll();
             showToast(`Stok ${slot.cs} ${slot.id} disesuaikan menjadi ${newQty}.`);
             return;
           }
           const qInp = e.target.closest('[data-load-qty]');
           if (qInp) {
             const idx = parseInt(qInp.dataset.loadQty, 10);
-            if (loadingCandidates[idx]) loadingCandidates[idx].qtyDeal = Math.max(0, parseInt(qInp.value, 10) || 0);
+            const r = loadingCandidates[idx];
+            if (!r) return;
+            r.qtyDeal = Math.max(0, parseInt(qInp.value, 10) || 0);
             saveLoadingDraft(); renderLoadingTable();
           }
         });
+        document.getElementById('processLoadingDealBtn').addEventListener('click', () => {
+          const chosen = loadingCandidates.filter((r) => r.selected && !r.missing && Number(r.qtyDeal) > 0 && r.key && slotsData[r.key]);
+          if (!chosen.length) { showToast('Pilih minimal 1 baris dengan Qty Deal > 0.'); return; }
+          for (const r of chosen) {
+            const slot = slotsData[r.key];
+            if (Number(r.qtyDeal) > Number(slot.qty)) { showToast(`Qty Deal ${slot.cs} ${slot.id} melebihi stok (${slot.qty}).`); return; }
+          }
+          const totalQty = chosen.reduce((s, r) => s + Number(r.qtyDeal), 0);
+          if (!window.confirm(`Proses Deal ${chosen.length} baris (Total Qty: ${totalQty}) dan catat ke Output?`)) return;
+          chosen.forEach((r) => {
+            const slot = slotsData[r.key];
+            const deal = Number(r.qtyDeal);
+            const nextQty = Math.max(0, (Number(slot.qty) || 0) - deal);
+            const prod = slot.produk, kode = slot.kodeProduksi, kat = slot.kategori;
+            if (nextQty <= 0) { slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0; }
+            else slot.qty = nextQty;
+            addLog(slot.cs, slot.rack, 'output', slot.id, prod, -deal, kode, kat);
+            upsertSlotSupabase(slot);
+          });
+          loadingCandidates = loadingCandidates.filter((r) => !chosen.includes(r));
+          saveAll(); saveLoadingDraft(); renderAll();
+          showToast(`Deal loading diproses (${chosen.length} baris masuk Output).`);
+        });
         document.getElementById('downloadLoadingCsvBtn').addEventListener('click', () => {
-          if (!loadingCandidates.length) { showToast('Susun tabel verifikasi terlebih dahulu.'); return; }
-          const lines = ['cs,alamat,produk,kode_produksi,kategori,stok_cell,qty_deal,total_kg,status'];
-          loadingCandidates.forEach((r) => {
-            const unitKg = r.unitKg || getProductWeightKg(r.produk);
-            const totalKg = unitKg > 0 ? ((Number(r.qtyDeal) || 0) * unitKg).toFixed(2) : '';
-            lines.push(`${r.cs},${r.addr},"${String(r.produk || '').replace(/"/g, '""')}",${compactCode(r.kodeProduksi || '')},"${r.kategori || ''}",${r.stok},${r.qtyDeal},${totalKg},"${r.status}"`);
+          if (!loadingCandidates.length) { showToast('Belum ada data tabel loading.'); return; }
+          const lines = ['no,cs,alamat,produk,kode_produksi,kategori,stok_cell,qty_deal,unit_kg,total_kg,status'];
+          loadingCandidates.forEach((r, i) => {
+            const ukg = r.unitKg || getProductWeightKg(r.produk);
+            const tkg = (Number(r.qtyDeal) || 0) * ukg;
+            lines.push(`${i+1},${r.cs},${r.addr},"${String(r.produk||'').replace(/"/g,'""')}",${r.kodeProduksi},${r.kategori},${r.stok},${r.qtyDeal},${ukg.toFixed(2)},${tkg.toFixed(2)},"${r.status}"`);
           });
           const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `verifikasi_loading_${formatDateKey(new Date())}.csv`; a.click(); URL.revokeObjectURL(url);
         });
-        document.getElementById('processLoadingDealBtn').addEventListener('click', () => {
-          const toExec = loadingCandidates.filter((r) => r.selected && !r.missing && r.key && Number(r.qtyDeal) > 0);
-          if (!toExec.length) { showToast('Tidak ada baris deal valid untuk di-output.'); return; }
-          for (const r of toExec) {
-            const slot = slotsData[r.key];
-            if (!slot || isCellLocked(slot.cs, slot.rack)) { showToast(`Slot ${r.addr} terkunci/tidak tersedia.`); return; }
-            if (Number(r.qtyDeal) > Number(slot.qty)) { showToast(`Qty deal ${r.addr} melebihi stok (${slot.qty}).`); return; }
-          }
-          if (!window.confirm(`Proses deal ${toExec.length} baris ke Output sistem?`)) return;
-          toExec.forEach((r) => {
-            const slot = slotsData[r.key];
-            const outQty = Number(r.qtyDeal) || 0;
-            const nextQty = Number(slot.qty) - outQty;
-            const usedKat = slot.kategori || '';
-            if (nextQty <= 0) { slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0; }
-            else slot.qty = nextQty;
-            addLog(slot.cs, slot.rack, 'output', slot.id, r.produk, -outQty, r.kodeProduksi, usedKat);
-            upsertSlotSupabase(slot);
-          });
-          loadingItems = [{ name: '', targetKg: '' }];
-          loadingCandidates = [];
-          saveLoadingDraft();
-          saveAll();
-          renderLoadingInputs();
-          renderAll();
-          showToast(`Deal loading (${toExec.length} baris) masuk ke Output.`);
-        });
 
+        document.querySelectorAll('[data-clear-focus]').forEach((btn) => btn.addEventListener('click', () => { const cs = btn.dataset.clearFocus; focusedRacks[cs] = []; applyRackFocus(cs); }));
         document.addEventListener('click', (e) => {
-          if (e.target.closest('[data-bulk-toggle]')) {
-            setBulkOutputMode(!bulkOutputActive);
-          }
-        });
-        document.getElementById('cancelBulkSelectBtn').addEventListener('click', () => setBulkOutputMode(false));
-        document.getElementById('openBulkOutputModalBtn').addEventListener('click', openBulkOutputModal);
-        const closeBulkModal = () => document.getElementById('bulkOutputModal').classList.remove('open');
-        document.getElementById('closeBulkOutputBtn').addEventListener('click', closeBulkModal);
-        document.getElementById('cancelBulkModalBtn').addEventListener('click', closeBulkModal);
-        document.getElementById('bulkOutputBody').addEventListener('click', (e) => {
-          const btn = e.target.closest('.bulk-use-all-btn');
-          if (!btn) return;
-          const tr = btn.closest('tr');
-          const slot = slotsData[tr?.dataset.bulkKey];
-          const inp = tr?.querySelector('.bulk-qty-input');
-          if (slot && inp) inp.value = String(slot.qty);
-        });
-        document.getElementById('confirmBulkOutputBtn').addEventListener('click', () => {
-          const errEl = document.getElementById('bulkOutputError');
-          errEl.classList.add('hidden');
-          const rows = Array.from(document.querySelectorAll('#bulkOutputBody tr'));
-          const plan = [];
-          for (const tr of rows) {
-            const key = tr.dataset.bulkKey;
-            const slot = slotsData[key];
-            const qty = parseInt(tr.querySelector('.bulk-qty-input')?.value || '0', 10) || 0;
-            if (!slot || isCellLocked(slot.cs, slot.rack)) { errEl.textContent = `Slot ${key} terkunci.`; errEl.classList.remove('hidden'); return; }
-            if (qty <= 0 || qty > Number(slot.qty)) { errEl.textContent = `Qty output ${slot.id} harus antara 1 dan ${slot.qty}.`; errEl.classList.remove('hidden'); return; }
-            plan.push({ slot, qty });
-          }
-          plan.forEach(({ slot, qty }) => {
-            const nextQty = Number(slot.qty) - qty;
-            const prod = slot.produk, kode = slot.kodeProduksi, kat = slot.kategori;
-            if (nextQty <= 0) { slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0; }
-            else slot.qty = nextQty;
-            addLog(slot.cs, slot.rack, 'output', slot.id, prod, -qty, kode, kat);
-            upsertSlotSupabase(slot);
-          });
-          closeBulkModal();
-          setBulkOutputMode(false);
-          saveAll();
-          renderAll();
-          showToast(`Output massal ${plan.length} slot tersimpan.`);
+          const pill = e.target.closest('[data-unfocus-cs]');
+          if (pill) { const cs = pill.dataset.unfocusCs, rack = pill.dataset.unfocusRack; focusedRacks[cs] = (focusedRacks[cs] || []).filter((r) => r !== rack); applyRackFocus(cs); }
         });
 
-        document.querySelectorAll('.view-mode-group').forEach((grp) => {
-          const cs = grp.dataset.modeCs, rack = grp.dataset.modeRack, slug = csSlug(cs);
-          grp.querySelectorAll('.mode-btn').forEach((btn) => btn.addEventListener('click', () => {
-            const mode = btn.dataset.mode; rackState[cs][rack].mode = mode;
-            const card = document.getElementById(`rackCard${slug}${rack}`); card.classList.remove('mode-normal', 'mode-detail', 'mode-heatmap'); card.classList.add(`mode-${mode}`);
-            grp.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b === btn));
-            document.getElementById(`heatmapLegend${slug}${rack}`).classList.toggle('open', mode === 'heatmap');
-          }));
+        document.getElementById('accessLockToggle').addEventListener('click', () => {
+          setDrawerOpen(false);
+          document.getElementById('accessControlModal').classList.add('open');
+          pushNavState('access_control');
         });
-
-        document.getElementById('prodakKebabBtn').addEventListener('click', (e) => { e.stopPropagation(); const pop = document.getElementById('prodakPopover'); const willOpen = !pop.classList.contains('open'); closeAllPopovers(); pop.classList.toggle('open', willOpen); });
-        document.getElementById('tabProdakSingle').addEventListener('click', () => { document.getElementById('tabProdakSingle').classList.add('active'); document.getElementById('tabProdakBulk').classList.remove('active'); document.getElementById('prodakForm').classList.remove('hidden'); document.getElementById('prodakBulkPanel').classList.add('hidden'); });
-        document.getElementById('tabProdakBulk').addEventListener('click', () => { document.getElementById('tabProdakBulk').classList.add('active'); document.getElementById('tabProdakSingle').classList.remove('active'); document.getElementById('prodakBulkPanel').classList.remove('hidden'); document.getElementById('prodakForm').classList.add('hidden'); });
-        document.getElementById('prodakCancelBtn').addEventListener('click', resetProdakForm);
-
-        document.getElementById('prodakForm').addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const name = document.getElementById('prodakNameInput').value.trim(), weight = parseFloat(document.getElementById('prodakWeightInput').value) || 0, editIdx = parseInt(document.getElementById('prodakEditIndex').value, 10);
-          if (!name) return;
-          let oldName = '', savedItem = null;
-          if (editIdx >= 0 && prodakList[editIdx]) { oldName = prodakList[editIdx].nama_barang; prodakList[editIdx].nama_barang = name; prodakList[editIdx].berat_kg = weight; savedItem = prodakList[editIdx]; }
-          else { const existing = prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase()); if (existing) { oldName = existing.nama_barang; existing.nama_barang = name; existing.berat_kg = weight; savedItem = existing; } else { savedItem = { id: null, nama_barang: name, berat_kg: weight, jenis: '' }; prodakList.push(savedItem); } }
-          saveAll(); syncProductDatalist(); renderProdakTable(); resetProdakForm(); document.getElementById('prodakPopover').classList.remove('open');
-          await upsertProdukSupabase(savedItem, oldName); showToast('Prodak tersimpan.');
-        });
-
-        document.getElementById('prodakBulkSaveBtn').addEventListener('click', async () => {
-          const lines = document.getElementById('prodakBulkInput').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-          if (!lines.length) return;
-          const touched = [];
-          lines.forEach((line) => {
-            const parts = line.split(/[;,|\t]/).map((s) => s.trim()).filter(Boolean); if (!parts.length) return;
-            const name = parts[0], weight = parts.length > 1 ? (parseFloat(parts[1].replace(/[^\d.]/g, '')) || 0) : 0;
-            const existing = prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase());
-            if (existing) { existing.berat_kg = weight; touched.push(existing); } else { const item = { id: null, nama_barang: name, berat_kg: weight, jenis: '' }; prodakList.push(item); touched.push(item); }
-          });
-          document.getElementById('prodakBulkInput').value = ''; saveAll(); syncProductDatalist(); renderProdakTable(); document.getElementById('prodakPopover').classList.remove('open');
-          for (const item of touched) await upsertProdukSupabase(item); showToast(`${touched.length} prodak massal tersimpan.`);
-        });
-
-        document.getElementById('prodakTableBody').addEventListener('click', async (e) => {
-          const eb = e.target.closest('[data-edit-prodak]'), db = e.target.closest('[data-del-prodak]');
-          if (eb) { const idx = parseInt(eb.dataset.editProdak, 10), item = prodakList[idx]; if (!item) return; document.getElementById('prodakEditIndex').value = String(idx); document.getElementById('prodakNameInput').value = item.nama_barang; document.getElementById('prodakWeightInput').value = String(item.berat_kg || 0); document.getElementById('prodakSubmitBtn').textContent = 'Update'; document.getElementById('prodakCancelBtn').classList.remove('hidden'); document.getElementById('prodakForm').classList.remove('hidden'); document.getElementById('prodakBulkPanel').classList.add('hidden'); document.getElementById('prodakPopover').classList.add('open'); }
-          if (db) { const idx = parseInt(db.dataset.delProdak, 10), item = prodakList[idx]; if (!item) return; prodakList.splice(idx, 1); saveAll(); syncProductDatalist(); renderProdakTable(); await deleteProdukSupabase(item.nama_barang); showToast('Prodak dihapus.'); }
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!e.target.closest('#prodakComboWrap')) closeProdakDropdown();
-          const kebabBtn = e.target.closest('[data-kebab-cs]');
-          if (kebabBtn) { e.stopPropagation(); const pop = document.getElementById(`kebabPopover${csSlug(kebabBtn.dataset.kebabCs)}${kebabBtn.dataset.kebabRack}`); const willOpen = !pop.classList.contains('open'); closeAllPopovers(); pop.classList.toggle('open', willOpen); return; }
-          if (!e.target.closest('.rack-kebab-popover') && !e.target.closest('.prodak-popover')) closeAllPopovers();
-          const ft = e.target.closest('[data-toggle-filter-cs]'); if (ft) { document.getElementById(`filterSub${csSlug(ft.dataset.toggleFilterCs)}${ft.dataset.toggleFilterRack}`).classList.toggle('open'); return; }
-          const fo = e.target.closest('.kebab-filter-option');
-          if (fo) { const sub = fo.parentElement, pop = sub.parentElement, trig = pop.querySelector('[data-toggle-filter-cs]'), cs = trig.dataset.toggleFilterCs, rack = trig.dataset.toggleFilterRack; rackState[cs][rack].filter = fo.dataset.filter; sub.querySelectorAll('.kebab-filter-option').forEach((b) => b.classList.toggle('active', b === fo)); trig.innerHTML = `Tampilkan: ${fo.textContent} &#9662;`; sub.classList.remove('open'); renderAll(); return; }
-          const dt = e.target.closest('[data-toggle-download-cs]'); if (dt) { document.getElementById(`downloadSub${csSlug(dt.dataset.toggleDownloadCs)}${dt.dataset.toggleDownloadRack}`).classList.toggle('open'); return; }
-          const dl = e.target.closest('[data-dl-mode]');
-          if (dl) { const cs = dl.dataset.cs, rack = dl.dataset.rack, mode = dl.dataset.dlMode, slug = csSlug(cs); if (mode === 'normal') downloadRackPngA4(cs, rack, false); else if (mode === 'heatmap-labels') downloadRackPngA4(cs, rack, true); else if (mode === 'filtered-csv') downloadCellsCsv(`cell_${slug}_${rack}_filter.csv`, getRackCells(cs, rack, true)); else if (mode === 'all-csv') downloadCellsCsv(`cell_${slug}_${rack}_all.csv`, getRackCells(cs, rack, false)); closeAllPopovers(); return; }
-          const lt = e.target.closest('[data-toggle-log-cs]'); if (lt) { document.getElementById(`rackLogBox${csSlug(lt.dataset.toggleLogCs)}${lt.dataset.toggleLogRack}`).classList.toggle('open'); return; }
-          const rb = e.target.closest('[data-reset-cs]');
-          if (rb) { const cs = rb.dataset.resetCs, rack = rb.dataset.resetRack; if (isCellLocked(cs, rack)) { showToast(`${cs} CELL ${rack} terkunci.`); return; } Object.values(slotsData).forEach((s) => { if (s.cs === cs && s.rack === rack && s.produk) { s.produk = ''; s.kodeProduksi = ''; s.kategori = ''; s.qty = 0; } }); addLog(cs, rack, 'reset_cell', `CELL ${rack}`, 'RESET CELL', 0); saveAll(); renderAll(); resetRackSupabase(cs, rack); closeAllPopovers(); showToast(`${cs} CELL ${rack} direset.`); return; }
-          const pt = e.target.closest('[data-print-table-cs]'); if (pt) { downloadCellsCsv(`tabel_${csSlug(pt.dataset.printTableCs)}_${pt.dataset.printTableRack}.csv`, getRackCells(pt.dataset.printTableCs, pt.dataset.printTableRack, true)); return; }
-          const uf = e.target.closest('[data-unfocus-cs]'); if (uf) { const cs = uf.dataset.unfocusCs, rack = uf.dataset.unfocusRack; focusedRacks[cs] = focusedRacks[cs].filter((r) => r !== rack); applyRackFocus(cs); }
-        });
-
-        document.querySelectorAll('[data-clear-focus]').forEach((b) => b.addEventListener('click', () => { const cs = b.dataset.clearFocus; focusedRacks[cs] = []; applyRackFocus(cs); }));
-        document.querySelectorAll('.kebab-search-input').forEach((inp) => inp.addEventListener('input', () => { rackState[inp.dataset.localCs][inp.dataset.localRack].localQuery = inp.value; renderAll(); }));
-
-        document.getElementById('pindahCsSelect').addEventListener('change', (e) => { pindahCs = e.target.value; pindahOriginKey = ''; renderPindahStage(); });
-        document.getElementById('pindahCellChips').addEventListener('click', (e) => { const btn = e.target.closest('[data-pindah-rack]'); if (!btn || btn.disabled) return; pindahRack = btn.dataset.pindahRack; pindahOriginKey = ''; renderPindahStage(); });
-        document.getElementById('pindahCellSearch').addEventListener('input', (e) => { pindahQuery = e.target.value; renderPindahStage(); });
-        document.getElementById('pindahGridWrap').addEventListener('click', (e) => { const el = e.target.closest('[data-pindah-key]'); if (!el) return; const key = el.dataset.pindahKey, slot = slotsData[key]; if (!slot || isCellLocked(slot.cs, slot.rack)) return; if (!pindahOriginKey) { if (!slot.produk.trim() || Number(slot.qty) <= 0) { showToast('Pilih slot terisi sebagai asal.'); return; } pindahOriginKey = key; renderPindahStage(); } else if (pindahOriginKey === key) { pindahOriginKey = ''; renderPindahStage(); } else openTransferConfirm(pindahOriginKey, key); });
-        document.getElementById('pindahGridWrap').addEventListener('dragstart', (e) => { const el = e.target.closest('[data-pindah-key]'); if (!el) return; const key = el.dataset.pindahKey, slot = slotsData[key]; if (!slot || !slot.produk.trim() || isCellLocked(slot.cs, slot.rack)) { e.preventDefault(); return; } pindahOriginKey = key; if (e.dataTransfer) { e.dataTransfer.setData('text/plain', key); e.dataTransfer.effectAllowed = 'move'; } });
-        document.getElementById('pindahGridWrap').addEventListener('dragover', (e) => { const el = e.target.closest('[data-pindah-key]'); if (!el) return; e.preventDefault(); el.classList.add('drag-over'); });
-        document.getElementById('pindahGridWrap').addEventListener('dragleave', (e) => { const el = e.target.closest('[data-pindah-key]'); if (el) el.classList.remove('drag-over'); });
-        document.getElementById('pindahGridWrap').addEventListener('drop', (e) => { const el = e.target.closest('[data-pindah-key]'); if (!el) return; e.preventDefault(); el.classList.remove('drag-over'); const originKey = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || pindahOriginKey, targetKey = el.dataset.pindahKey; if (originKey && targetKey && originKey !== targetKey) openTransferConfirm(originKey, targetKey); });
-
-        const closeTransferModal = () => { pendingTransfer = null; document.getElementById('transferConfirmModal').classList.remove('open'); };
-        document.getElementById('closeTransferModalBtn').addEventListener('click', closeTransferModal);
-        document.getElementById('cancelTransferBtn').addEventListener('click', closeTransferModal);
-        document.getElementById('confirmTransferBtn').addEventListener('click', async () => {
-          if (!pendingTransfer) return;
-          const src = slotsData[pendingTransfer.originKey], dst = slotsData[pendingTransfer.targetKey], mode = document.getElementById('transferModeSelect').value;
-          if (!src || !dst || isCellLocked(src.cs, src.rack) || isCellLocked(dst.cs, dst.rack)) { closeTransferModal(); return; }
-          const prevDst = { produk: dst.produk, kodeProduksi: compactCode(dst.kodeProduksi), kategori: dst.kategori, qty: Number(dst.qty) || 0 };
-          const movedProd = src.produk, movedCode = compactCode(src.kodeProduksi), movedCat = src.kategori, movedQty = Number(src.qty) || 0;
-          if (mode === 'swap') { dst.produk = prevDst.produk; dst.kodeProduksi = prevDst.kodeProduksi; dst.kategori = prevDst.kategori; dst.qty = prevDst.qty; src.produk = movedProd; src.kodeProduksi = movedCode; src.kategori = movedCat; src.qty = movedQty; dst.produk = movedProd; dst.kodeProduksi = movedCode; dst.kategori = movedCat; dst.qty = movedQty; src.produk = prevDst.produk; src.kodeProduksi = prevDst.kodeProduksi; src.kategori = prevDst.kategori; src.qty = prevDst.qty; }
-          else if (mode === 'merge') { dst.produk = movedProd; dst.kodeProduksi = movedCode || prevDst.kodeProduksi; dst.kategori = movedCat || prevDst.kategori; dst.qty = prevDst.qty + movedQty; src.produk = ''; src.kodeProduksi = ''; src.kategori = ''; src.qty = 0; }
-          else { dst.produk = movedProd; dst.kodeProduksi = movedCode; dst.kategori = movedCat; dst.qty = movedQty; src.produk = ''; src.kodeProduksi = ''; src.kategori = ''; src.qty = 0; }
-          const tEntry = { id: null, waktu: new Date().toISOString(), shift: activeShift, fromKey: src.key, toKey: dst.key, fromCs: src.cs, fromAddr: src.id, toCs: dst.cs, toAddr: dst.id, produk: movedProd, kodeProduksi: movedCode, kategori: movedCat, qty: movedQty, mode, prevDst };
-          transferLogs.push(tEntry); pindahOriginKey = ''; closeTransferModal(); saveAll(); renderAll();
-          await Promise.all([upsertSlotSupabase(src), upsertSlotSupabase(dst), insertTransferSupabase(tEntry)]);
-          showToast(`Dipindahkan: ${src.cs} ${src.id} → ${dst.cs} ${dst.id} (${mode}).`);
-        });
-
-        document.getElementById('transferTableBody').addEventListener('click', async (e) => {
-          const btn = e.target.closest('[data-del-transfer]'); if (!btn) return;
-          const idx = parseInt(btn.dataset.delTransfer, 10), t = transferLogs[idx]; if (!t) return;
-          const src = slotsData[t.fromKey], dst = slotsData[t.toKey];
-          if (src && dst && !isCellLocked(src.cs, src.rack) && !isCellLocked(dst.cs, dst.rack)) {
-            if (t.mode === 'swap' && t.prevDst) { const curDst = { produk: dst.produk, kodeProduksi: dst.kodeProduksi, kategori: dst.kategori, qty: dst.qty }; dst.produk = t.prevDst.produk; dst.kodeProduksi = t.prevDst.kodeProduksi; dst.kategori = t.prevDst.kategori; dst.qty = t.prevDst.qty; src.produk = curDst.produk; src.kodeProduksi = curDst.kodeProduksi; src.kategori = curDst.kategori; src.qty = curDst.qty; }
-            else if (t.mode === 'merge' && t.prevDst) { src.produk = dst.produk; src.kodeProduksi = dst.kodeProduksi; src.kategori = dst.kategori; src.qty = Math.max(0, (Number(dst.qty) || 0) - (Number(t.prevDst.qty) || 0)); dst.produk = t.prevDst.produk; dst.kodeProduksi = t.prevDst.kodeProduksi; dst.kategori = t.prevDst.kategori; dst.qty = t.prevDst.qty; }
-            else { src.produk = dst.produk; src.kodeProduksi = dst.kodeProduksi; src.kategori = dst.kategori; src.qty = dst.qty; if (t.prevDst && t.prevDst.produk) { dst.produk = t.prevDst.produk; dst.kodeProduksi = t.prevDst.kodeProduksi; dst.kategori = t.prevDst.kategori; dst.qty = t.prevDst.qty; } else { dst.produk = ''; dst.kodeProduksi = ''; dst.kategori = ''; dst.qty = 0; } }
-            await Promise.all([upsertSlotSupabase(src), upsertSlotSupabase(dst)]);
-          }
-          transferLogs.splice(idx, 1); saveAll(); renderAll(); await deleteTransferSupabase(t); showToast('Catatan perpindahan dihapus & stok dikembalikan.');
-        });
-
-        document.getElementById('exportTransferCsvBtn').addEventListener('click', () => {
-          const lines = ['waktu,shift,from_cs,from_addr,to_cs,to_addr,produk,kode_produksi,kategori,qty,mode'];
-          transferLogs.forEach((t) => lines.push(`${t.waktu},"${t.shift}",${t.fromCs},${t.fromAddr},${t.toCs},${t.toAddr},"${String(t.produk || '').replace(/"/g, '""')}",${compactCode(t.kodeProduksi || '')},"${t.kategori || ''}",${t.qty},${t.mode}`));
-          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `arsip_perpindahan_${formatDateKey(new Date())}.csv`; a.click(); URL.revokeObjectURL(url);
-        });
-
-        document.getElementById('accessLockToggle').addEventListener('click', () => { document.getElementById('accessControlModal').classList.add('open'); pushNavState('access_modal'); });
         document.getElementById('closeAccessControlBtn').addEventListener('click', () => document.getElementById('accessControlModal').classList.remove('open'));
-        const openPassModal = (targetKey) => { document.getElementById('passTargetKey').value = targetKey; document.getElementById('passInput').value = ''; document.getElementById('accessPassModal').classList.add('open'); document.getElementById('passInput').focus(); };
-        document.getElementById('accessControlBody').addEventListener('click', (e) => { const kBtn = e.target.closest('[data-lock-key]'); if (kBtn) { openPassModal(kBtn.dataset.lockKey); return; } const cBtn = e.target.closest('[data-lock-cell]'); if (cBtn) openPassModal(`cell:${cBtn.dataset.lockCell}`); });
-        const closePassModal = () => document.getElementById('accessPassModal').classList.remove('open');
-        document.getElementById('closePassModalBtn').addEventListener('click', closePassModal);
-        document.getElementById('cancelPassModalBtn').addEventListener('click', closePassModal);
-        document.getElementById('accessPassForm').addEventListener('submit', async (e) => {
+        document.getElementById('accessControlBody').addEventListener('click', (e) => {
+          const kBtn = e.target.closest('[data-lock-key]');
+          if (kBtn) { document.getElementById('passTargetKey').value = `menu:${kBtn.dataset.lockKey}`; document.getElementById('passInput').value = ''; document.getElementById('accessPassModal').classList.add('open'); document.getElementById('passInput').focus(); return; }
+          const cBtn = e.target.closest('[data-lock-cell]');
+          if (cBtn) { document.getElementById('passTargetKey').value = `cell:${cBtn.dataset.lockCell}`; document.getElementById('passInput').value = ''; document.getElementById('accessPassModal').classList.add('open'); document.getElementById('passInput').focus(); }
+        });
+        document.getElementById('closePassModalBtn').addEventListener('click', () => document.getElementById('accessPassModal').classList.remove('open'));
+        document.getElementById('cancelPassModalBtn').addEventListener('click', () => document.getElementById('accessPassModal').classList.remove('open'));
+        document.getElementById('accessPassForm').addEventListener('submit', (e) => {
           e.preventDefault();
           if (document.getElementById('passInput').value !== ACCESS_SECRET) { showToast('Password salah.'); return; }
           const target = document.getElementById('passTargetKey').value;
-          let lockKeyForSb = target, nextLocked = false;
-          if (target.startsWith('cell:')) { const ck = target.slice(5); nextLocked = !Boolean(lockedTargets.cells[ck]); lockedTargets.cells[ck] = nextLocked; lockKeyForSb = `cell_${ck}`; }
-          else { nextLocked = !Boolean(lockedTargets[target]); lockedTargets[target] = nextLocked; }
-          saveAll(); applyLocksUI(); renderDashboardCharts(); closePassModal();
-          await upsertLockSupabase(lockKeyForSb, nextLocked);
-          showToast(nextLocked ? 'Terkunci.' : 'Dibuka.');
+          if (target.startsWith('menu:')) {
+            const key = target.slice(5);
+            lockedTargets[key] = !lockedTargets[key];
+            saveAll(); applyLocksUI(); renderDashboardCharts();
+            upsertLockSupabase(key, lockedTargets[key]);
+            showToast(`${key} ${lockedTargets[key] ? 'dikunci' : 'dibuka'}.`);
+          } else if (target.startsWith('cell:')) {
+            const ck = target.slice(5);
+            lockedTargets.cells[ck] = !lockedTargets.cells[ck];
+            saveAll(); applyLocksUI(); renderDashboardCharts();
+            upsertLockSupabase(`cell_${ck}`, lockedTargets.cells[ck]);
+            showToast(`CELL ${ck.replace('_', ' ')} ${lockedTargets.cells[ck] ? 'dikunci' : 'dibuka'}.`);
+          }
+          document.getElementById('accessPassModal').classList.remove('open');
         });
 
         document.getElementById('activityLogToggle').addEventListener('click', () => { const card = document.getElementById('activityLogCard'), open = card.classList.toggle('open'); document.getElementById('activityLogToggle').setAttribute('aria-expanded', String(open)); document.getElementById('activityLogIcon').textContent = open ? '−' : '+'; });
         document.getElementById('logTypeFilter').addEventListener('change', renderLogs);
         document.getElementById('logShiftFilter').addEventListener('change', renderLogs);
+        document.getElementById('syncStatusLamp').addEventListener('click', async () => { showToast('Menyinkronkan ulang dengan Supabase...'); await syncSupabaseProdak(); await pullSlotsSupabase(); await pullLocksSupabase(); await pullTransfersSupabase(); showToast('Sinkronisasi selesai.'); });
+
+        document.getElementById('pindahCsSelect').addEventListener('change', (e) => { pindahCs = e.target.value; pindahOriginKey = ''; renderPindahStage(); });
+        document.getElementById('pindahCellChips').addEventListener('click', (e) => { const btn = e.target.closest('[data-pindah-rack]'); if (!btn || btn.disabled) return; pindahRack = btn.dataset.pindahRack; pindahOriginKey = ''; renderPindahStage(); });
+        document.getElementById('pindahCellSearch').addEventListener('input', (e) => { pindahQuery = e.target.value; renderPindahStage(); });
+        document.getElementById('pindahGridWrap').addEventListener('click', (e) => {
+          const slotEl = e.target.closest('[data-pindah-key]'); if (!slotEl) return;
+          const key = slotEl.dataset.pindahKey, slot = slotsData[key]; if (!slot || isCellLocked(slot.cs, slot.rack)) return;
+          if (!pindahOriginKey) { if (!slot.produk.trim() || Number(slot.qty) <= 0) { showToast('Pilih slot terisi sebagai asal.'); return; } pindahOriginKey = key; renderPindahStage(); return; }
+          if (pindahOriginKey === key) { pindahOriginKey = ''; renderPindahStage(); return; }
+          openTransferConfirm(pindahOriginKey, key);
+        });
+        document.getElementById('pindahGridWrap').addEventListener('dragstart', (e) => { const slotEl = e.target.closest('[data-pindah-key]'); if (!slotEl) return; const key = slotEl.dataset.pindahKey, slot = slotsData[key]; if (!slot || !slot.produk.trim() || isCellLocked(slot.cs, slot.rack)) { e.preventDefault(); return; } pindahOriginKey = key; e.dataTransfer.setData('text/plain', key); });
+        document.getElementById('pindahGridWrap').addEventListener('dragover', (e) => { const slotEl = e.target.closest('[data-pindah-key]'); if (!slotEl) return; e.preventDefault(); slotEl.classList.add('drag-over'); });
+        document.getElementById('pindahGridWrap').addEventListener('dragleave', (e) => { const slotEl = e.target.closest('[data-pindah-key]'); if (slotEl) slotEl.classList.remove('drag-over'); });
+        document.getElementById('pindahGridWrap').addEventListener('drop', (e) => {
+          e.preventDefault(); const slotEl = e.target.closest('[data-pindah-key]'); document.querySelectorAll('.pindah-slot.drag-over').forEach((x) => x.classList.remove('drag-over'));
+          if (!slotEl) return;
+          const originKey = e.dataTransfer.getData('text/plain') || pindahOriginKey, targetKey = slotEl.dataset.pindahKey;
+          if (originKey && targetKey && originKey !== targetKey) openTransferConfirm(originKey, targetKey);
+        });
+        document.getElementById('closeTransferModalBtn').addEventListener('click', () => { pendingTransfer = null; document.getElementById('transferConfirmModal').classList.remove('open'); });
+        document.getElementById('cancelTransferBtn').addEventListener('click', () => { pendingTransfer = null; document.getElementById('transferConfirmModal').classList.remove('open'); });
+        document.getElementById('confirmTransferBtn').addEventListener('click', () => {
+          if (!pendingTransfer) return;
+          const src = slotsData[pendingTransfer.originKey], dst = slotsData[pendingTransfer.targetKey], mode = document.getElementById('transferModeSelect').value;
+          if (!src || !dst) return;
+          const movedQty = Number(src.qty) || 0, movedProd = src.produk, movedCode = compactCode(src.kodeProduksi || ''), movedKat = src.kategori || '';
+          const prevDst = dst.produk ? { produk: dst.produk, kodeProduksi: compactCode(dst.kodeProduksi || ''), kategori: dst.kategori || '', qty: Number(dst.qty) || 0 } : null;
+          if (mode === 'swap') {
+            dst.produk = movedProd; dst.kodeProduksi = movedCode; dst.kategori = movedKat; dst.qty = movedQty;
+            if (prevDst) { src.produk = prevDst.produk; src.kodeProduksi = prevDst.kodeProduksi; src.kategori = prevDst.kategori; src.qty = prevDst.qty; }
+            else { src.produk = ''; src.kodeProduksi = ''; src.kategori = ''; src.qty = 0; }
+          } else if (mode === 'merge' && dst.produk && dst.produk.toLowerCase() === movedProd.toLowerCase()) {
+            dst.qty = (Number(dst.qty) || 0) + movedQty; if (!dst.kodeProduksi && movedCode) dst.kodeProduksi = movedCode; if (!dst.kategori && movedKat) dst.kategori = movedKat;
+            src.produk = ''; src.kodeProduksi = ''; src.kategori = ''; src.qty = 0;
+          } else {
+            dst.produk = movedProd; dst.kodeProduksi = movedCode; dst.kategori = movedKat; dst.qty = movedQty;
+            src.produk = ''; src.kodeProduksi = ''; src.kategori = ''; src.qty = 0;
+          }
+          const tEntry = { id: null, waktu: new Date().toISOString(), shift: activeShift, fromKey: src.key, toKey: dst.key, fromCs: src.cs, fromAddr: src.id, toCs: dst.cs, toAddr: dst.id, produk: movedProd, kodeProduksi: movedCode, kategori: movedKat, qty: movedQty, mode, prevDst };
+          transferLogs.push(tEntry);
+          addLog(src.cs, src.rack, 'pindah', `${src.id}→${dst.cs}:${dst.id}`, movedProd, -movedQty, movedCode, movedKat);
+          upsertSlotSupabase(src); upsertSlotSupabase(dst); insertTransferSupabase(tEntry);
+          saveAll(); pendingTransfer = null; pindahOriginKey = '';
+          document.getElementById('transferConfirmModal').classList.remove('open');
+          renderAll(); showToast(`Dipindahkan: ${movedProd} (${src.cs} ${src.id} → ${dst.cs} ${dst.id}).`);
+        });
+        document.getElementById('transferTableBody').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-transfer]'); if (!btn) return;
+          const idx = parseInt(btn.dataset.delTransfer, 10), item = transferLogs[idx]; if (!item) return;
+          const src = slotsData[item.fromKey], dst = slotsData[item.toKey];
+          if (src && dst) {
+            if (item.mode === 'swap') {
+              const curDst = { produk: dst.produk, kodeProduksi: dst.kodeProduksi, kategori: dst.kategori, qty: dst.qty };
+              dst.produk = src.produk; dst.kodeProduksi = src.kodeProduksi; dst.kategori = src.kategori; dst.qty = src.qty;
+              src.produk = curDst.produk; src.kodeProduksi = curDst.kodeProduksi; src.kategori = curDst.kategori; src.qty = curDst.qty;
+            } else if (item.mode === 'merge') {
+              src.produk = item.produk; src.kodeProduksi = item.kodeProduksi; src.kategori = item.kategori; src.qty = (Number(src.qty) || 0) + (Number(item.qty) || 0);
+              dst.qty = Math.max(0, (Number(dst.qty) || 0) - (Number(item.qty) || 0));
+              if (dst.qty === 0 && !item.prevDst) { dst.produk = ''; dst.kodeProduksi = ''; dst.kategori = ''; }
+            } else {
+              src.produk = item.produk; src.kodeProduksi = item.kodeProduksi; src.kategori = item.kategori; src.qty = item.qty;
+              if (item.prevDst) { dst.produk = item.prevDst.produk; dst.kodeProduksi = item.prevDst.kodeProduksi; dst.kategori = item.prevDst.kategori; dst.qty = item.prevDst.qty; }
+              else { dst.produk = ''; dst.kodeProduksi = ''; dst.kategori = ''; dst.qty = 0; }
+            }
+            upsertSlotSupabase(src); upsertSlotSupabase(dst);
+          }
+          transferLogs.splice(idx, 1); deleteTransferSupabase(item); saveAll(); renderAll(); showToast('Perpindahan dibatalkan & dihapus dari arsip.');
+        });
+        document.getElementById('exportTransferCsvBtn').addEventListener('click', () => {
+          const lines = ['waktu,shift,asal_cs,asal_alamat,tujuan_cs,tujuan_alamat,produk,kode_produksi,kategori,qty,mode'];
+          transferLogs.forEach((t) => lines.push(`${t.waktu},"${t.shift}",${t.fromCs},${t.fromAddr},${t.toCs},${t.toAddr},"${String(t.produk||'').replace(/"/g,'""')}",${compactCode(t.kodeProduksi||'')},"${t.kategori||''}",${t.qty},${t.mode}`));
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'arsip_barang_pindah.csv'; a.click(); URL.revokeObjectURL(url);
+        });
+
+        document.addEventListener('click', (e) => {
+          const bulkBtn = e.target.closest('[data-bulk-toggle]');
+          if (bulkBtn) { setBulkOutputMode(!bulkOutputActive); return; }
+          const kBtn = e.target.closest('[data-kebab-cs]');
+          if (kBtn) { const slug = csSlug(kBtn.dataset.kebabCs), pop = document.getElementById(`kebabPopover${slug}${kBtn.dataset.kebabRack}`), wasOpen = pop.classList.contains('open'); closeAllPopovers(); if (!wasOpen) pop.classList.add('open'); return; }
+          const fToggle = e.target.closest('[data-toggle-filter-cs]');
+          if (fToggle) { document.getElementById(`filterSub${csSlug(fToggle.dataset.toggleFilterCs)}${fToggle.dataset.toggleFilterRack}`).classList.toggle('open'); return; }
+          const dToggle = e.target.closest('[data-toggle-download-cs]');
+          if (dToggle) { document.getElementById(`downloadSub${csSlug(dToggle.dataset.toggleDownloadCs)}${dToggle.dataset.toggleDownloadRack}`).classList.toggle('open'); return; }
+          const lToggle = e.target.closest('[data-toggle-log-cs]');
+          if (lToggle) { document.getElementById(`rackLogBox${csSlug(lToggle.dataset.toggleLogCs)}${lToggle.dataset.toggleLogRack}`).classList.toggle('open'); return; }
+          const fOpt = e.target.closest('.kebab-filter-option');
+          if (fOpt) {
+            const pop = fOpt.closest('.rack-kebab-popover'), trig = pop.querySelector('[data-toggle-filter-cs]'), cs = trig.dataset.toggleFilterCs, rack = trig.dataset.toggleFilterRack, slug = csSlug(cs);
+            rackState[cs][rack].filter = fOpt.dataset.filter;
+            pop.querySelectorAll('.kebab-filter-option').forEach((b) => b.classList.toggle('active', b === fOpt));
+            document.getElementById(`filterBtn${slug}${rack}`).innerHTML = `Tampilkan: ${fOpt.textContent} &#9662;`;
+            renderAll(); return;
+          }
+          const dlBtn = e.target.closest('[data-dl-mode]');
+          if (dlBtn) {
+            const cs = dlBtn.dataset.cs, rack = dlBtn.dataset.rack, mode = dlBtn.dataset.dlMode, slug = csSlug(cs);
+            if (mode === 'normal') downloadRackPngA4(cs, rack, false);
+            else if (mode === 'heatmap-labels') downloadRackPngA4(cs, rack, true);
+            else if (mode === 'filtered-csv') downloadCellsCsv(`cell_${slug}_${rack}_filter.csv`, getRackCells(cs, rack, true));
+            else if (mode === 'all-csv') downloadCellsCsv(`cell_${slug}_${rack}_semua.csv`, getRackCells(cs, rack, false));
+            closeAllPopovers(); return;
+          }
+          const pBtn = e.target.closest('[data-print-table-cs]');
+          if (pBtn) { const cs = pBtn.dataset.printTableCs, rack = pBtn.dataset.printTableRack; downloadCellsCsv(`cell_${csSlug(cs)}_${rack}_tabel.csv`, getRackCells(cs, rack, true)); return; }
+          const rBtn = e.target.closest('[data-reset-cs]');
+          if (rBtn) {
+            const cs = rBtn.dataset.resetCs, rack = rBtn.dataset.resetRack;
+            if (isCellLocked(cs, rack)) { showToast(`${cs} CELL ${rack} terkunci.`); return; }
+            if (!window.confirm(`Reset semua slot pada ${cs} CELL ${rack}?`)) return;
+            Object.values(slotsData).forEach((c) => { if (c.cs === cs && c.rack === rack && c.produk) { addLog(cs, rack, 'reset_cell', c.id, c.produk, -(Number(c.qty) || 0), c.kodeProduksi, c.kategori); c.produk = ''; c.kodeProduksi = ''; c.kategori = ''; c.qty = 0; } });
+            saveAll(); renderAll(); resetRackSupabase(cs, rack); closeAllPopovers(); showToast(`${cs} CELL ${rack} direset.`); return;
+          }
+          if (!e.target.closest('.rack-kebab-popover, .kebab-btn, .prodak-popover, #prodakKebabBtn')) closeAllPopovers();
+          if (!e.target.closest('#prodakComboWrap')) closeProdakDropdown();
+        });
+
+        document.addEventListener('click', (e) => { const mBtn = e.target.closest('.view-mode-group .mode-btn'); if (!mBtn) return; const grp = mBtn.closest('.view-mode-group'), cs = grp.dataset.modeCs, rack = grp.dataset.modeRack, mode = mBtn.dataset.mode, slug = csSlug(cs); rackState[cs][rack].mode = mode; grp.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b === mBtn)); const card = document.getElementById(`rackCard${slug}${rack}`); card.classList.remove('mode-normal', 'mode-detail', 'mode-heatmap'); card.classList.add(`mode-${mode}`); document.getElementById(`heatmapLegend${slug}${rack}`).classList.toggle('open', mode === 'heatmap'); });
+        document.addEventListener('input', (e) => { const inp = e.target.closest('.kebab-search-input'); if (!inp) return; rackState[inp.dataset.localCs][inp.dataset.localRack].localQuery = inp.value; renderAll(); });
+
+        document.getElementById('openBulkOutputModalBtn').addEventListener('click', openBulkOutputModal);
+        document.getElementById('cancelBulkSelectBtn').addEventListener('click', () => setBulkOutputMode(false));
+        document.getElementById('closeBulkOutputBtn').addEventListener('click', () => document.getElementById('bulkOutputModal').classList.remove('open'));
+        document.getElementById('cancelBulkModalBtn').addEventListener('click', () => document.getElementById('bulkOutputModal').classList.remove('open'));
+        document.getElementById('bulkOutputBody').addEventListener('click', (e) => {
+          const btn = e.target.closest('.bulk-use-all-btn');
+          if (!btn) return;
+          const tr = btn.closest('tr');
+          const key = tr ? tr.dataset.bulkKey : '';
+          const s = slotsData[key];
+          const inp = tr ? tr.querySelector('.bulk-qty-input') : null;
+          if (s && inp) inp.value = String(s.qty);
+        });
+        document.getElementById('confirmBulkOutputBtn').addEventListener('click', () => {
+          const errEl = document.getElementById('bulkOutputError');
+          const trs = Array.from(document.querySelectorAll('#bulkOutputBody tr[data-bulk-key]'));
+          const plan = [];
+          for (const tr of trs) {
+            const key = tr.dataset.bulkKey;
+            const s = slotsData[key];
+            const qty = parseInt(tr.querySelector('.bulk-qty-input').value, 10) || 0;
+            if (!s) continue;
+            if (qty <= 0 || qty > Number(s.qty)) {
+              errEl.textContent = `Qty tidak valid untuk ${s.cs} ${s.id} (stok ${s.qty}).`;
+              errEl.classList.remove('hidden');
+              return;
+            }
+            plan.push({ s, qty });
+          }
+          errEl.classList.add('hidden');
+          plan.forEach(({ s, qty }) => {
+            const nextQty = Number(s.qty) - qty;
+            const prod = s.produk, kode = s.kodeProduksi, kat = s.kategori;
+            if (nextQty <= 0) { s.produk = ''; s.kodeProduksi = ''; s.kategori = ''; s.qty = 0; }
+            else s.qty = nextQty;
+            addLog(s.cs, s.rack, 'output', s.id, prod, -qty, kode, kat);
+            upsertSlotSupabase(s);
+          });
+          saveAll();
+          document.getElementById('bulkOutputModal').classList.remove('open');
+          setBulkOutputMode(false);
+          showToast(`Output massal berhasil (${plan.length} slot).`);
+        });
+
+        document.getElementById('prodakKebabBtn').addEventListener('click', () => document.getElementById('prodakPopover').classList.toggle('open'));
+        document.getElementById('tabProdakSingle').addEventListener('click', () => { document.getElementById('tabProdakSingle').classList.add('active'); document.getElementById('tabProdakBulk').classList.remove('active'); document.getElementById('prodakForm').classList.remove('hidden'); document.getElementById('prodakBulkPanel').classList.add('hidden'); });
+        document.getElementById('tabProdakBulk').addEventListener('click', () => { document.getElementById('tabProdakBulk').classList.add('active'); document.getElementById('tabProdakSingle').classList.remove('active'); document.getElementById('prodakBulkPanel').classList.remove('hidden'); document.getElementById('prodakForm').classList.add('hidden'); });
+        document.getElementById('prodakCancelBtn').addEventListener('click', resetProdakForm);
+        document.getElementById('prodakForm').addEventListener('submit', async (e) => {
+          e.preventDefault(); const name = document.getElementById('prodakNameInput').value.trim(), weight = Math.max(0, parseFloat(document.getElementById('prodakWeightInput').value) || 0), editIdx = parseInt(document.getElementById('prodakEditIndex').value, 10); if (!name) return;
+          let oldName = '', item;
+          if (editIdx >= 0 && prodakList[editIdx]) { oldName = prodakList[editIdx].nama_barang; prodakList[editIdx].nama_barang = name; prodakList[editIdx].berat_kg = weight; item = prodakList[editIdx]; }
+          else { const existing = prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase()); if (existing) { existing.berat_kg = weight; item = existing; } else { item = { id: null, nama_barang: name, berat_kg: weight, jenis: '' }; prodakList.push(item); } }
+          saveAll(); syncProductDatalist(); renderProdakTable(); resetProdakForm(); await upsertProdukSupabase(item, oldName); showToast('Katalog prodak tersimpan.');
+        });
+        document.getElementById('prodakBulkSaveBtn').addEventListener('click', async () => {
+          const lines = document.getElementById('prodakBulkInput').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean); if (!lines.length) return;
+          const items = [];
+          lines.forEach((line) => { const parts = line.split(/[,;\t|]/).map((s) => s.trim()); const name = parts[0] || '', weight = Math.max(0, parseFloat((parts[1] || '0').replace(/[^\d.]/g, '')) || 0); if (!name) return; const existing = prodakList.find((p) => p.nama_barang.toLowerCase() === name.toLowerCase()); if (existing) { existing.berat_kg = weight; items.push(existing); } else { const item = { id: null, nama_barang: name, berat_kg: weight, jenis: '' }; prodakList.push(item); items.push(item); } });
+          saveAll(); syncProductDatalist(); renderProdakTable(); document.getElementById('prodakBulkInput').value = '';
+          for (const it of items) await upsertProdukSupabase(it);
+          showToast(`${items.length} prodak massal tersimpan.`);
+        });
+        document.getElementById('prodakTableBody').addEventListener('click', async (e) => {
+          const ed = e.target.closest('[data-edit-prodak]'); if (ed) { const item = prodakList[parseInt(ed.dataset.editProdak, 10)]; if (!item) return; document.getElementById('tabProdakSingle').click(); document.getElementById('prodakPopover').classList.add('open'); document.getElementById('prodakEditIndex').value = ed.dataset.editProdak; document.getElementById('prodakNameInput').value = item.nama_barang; document.getElementById('prodakWeightInput').value = String(item.berat_kg || 0); document.getElementById('prodakSubmitBtn').textContent = 'Update'; document.getElementById('prodakCancelBtn').classList.remove('hidden'); return; }
+          const dl = e.target.closest('[data-del-prodak]'); if (dl) { const idx = parseInt(dl.dataset.delProdak, 10), item = prodakList[idx]; if (!item) return; prodakList.splice(idx, 1); saveAll(); syncProductDatalist(); renderProdakTable(); await deleteProdukSupabase(item.nama_barang); showToast('Prodak dihapus.'); }
+        });
+
+        document.getElementById('masterSearchInput').addEventListener('input', (e) => { masterQuery = e.target.value; renderAll(); });
+        document.getElementById('exportMasterCsvBtn').addEventListener('click', () => {
+          const rows = Object.values(slotsData).filter((c) => c.produk.trim());
+          const lines = ['cs,alamat,produk,kode_produksi,kategori,qty'];
+          rows.forEach((c) => lines.push(`${c.cs},${c.id},"${String(c.produk||'').replace(/"/g,'""')}",${compactCode(c.kodeProduksi||'')},"${c.kategori||''}",${c.qty}`));
+          const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'master_barang.csv'; a.click(); URL.revokeObjectURL(url);
+        });
+        document.getElementById('importMasterCsvInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0]; if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const lines = String(reader.result || '').split(/\r?\n/).filter(Boolean);
+            lines.slice(1).forEach((line) => {
+              const [csRaw, addrRaw, prodRaw, codeRaw, katRaw, qtyRaw] = parseCsvLine(line);
+              const cs = normalizeCsToken(csRaw, 'CS 2B'), parsed = parseAddressInput(cs, addrRaw); if (!parsed) return;
+              const slot = slotsData[parsed.key]; if (!slot) return;
+              slot.produk = String(prodRaw || '').trim(); slot.kodeProduksi = compactCode(codeRaw || ''); slot.kategori = String(katRaw || '').trim(); slot.qty = Math.max(0, parseInt(qtyRaw, 10) || 0);
+              upsertSlotSupabase(slot);
+            });
+            saveAll(); renderAll(); showToast('Import CSV selesai.');
+          };
+          reader.readAsText(file); e.target.value = '';
+        });
 
         document.getElementById('closeCellModalBtn').addEventListener('click', closeCellModal);
         document.getElementById('cancelCellBtn').addEventListener('click', closeCellModal);
-        document.getElementById('toggleScanBtn').addEventListener('click', () => { if (document.getElementById('cameraScanBox').classList.contains('open')) stopCamera(); else startCamera(); });
-        document.getElementById('stopScanBtn').addEventListener('click', stopCamera);
-        document.getElementById('captureScanBtn').addEventListener('click', async () => { const video = document.getElementById('cameraVideo'), canvas = document.getElementById('cameraCanvas'); if (!cameraReady || !video.videoWidth) { document.getElementById('ocrStatusText').textContent = 'Kamera belum siap.'; return; } canvas.width = video.videoWidth; canvas.height = video.videoHeight; canvas.getContext('2d').drawImage(video, 0, 0); await runOcrOnSource(canvas); });
-        document.getElementById('scanFileInput').addEventListener('change', async (e) => { const f = e.target.files && e.target.files[0]; if (f) await runOcrOnSource(f); e.target.value = ''; });
-
-        const prodInput = document.getElementById('editProduct');
-        prodInput.addEventListener('focus', () => renderProdakDropdown(prodInput.value));
-        prodInput.addEventListener('input', () => { renderProdakDropdown(prodInput.value); syncOutputAddressDatalist(); });
-        document.getElementById('prodakDropdown').addEventListener('click', (e) => { const opt = e.target.closest('[data-prodak-value]'); if (!opt) return; prodInput.value = opt.dataset.prodakValue; closeProdakDropdown(); syncOutputAddressDatalist(); });
+        document.getElementById('editProduct').addEventListener('focus', () => renderProdakDropdown(document.getElementById('editProduct').value));
+        document.getElementById('editProduct').addEventListener('input', () => { renderProdakDropdown(document.getElementById('editProduct').value); syncOutputAddressDatalist(); });
+        document.getElementById('prodakDropdown').addEventListener('click', (e) => { const opt = e.target.closest('[data-prodak-value]'); if (!opt) return; document.getElementById('editProduct').value = opt.dataset.prodakValue; closeProdakDropdown(); syncOutputAddressDatalist(); });
         document.getElementById('editCs').addEventListener('change', syncOutputAddressDatalist);
         document.getElementById('editCode').addEventListener('change', updateEditBatchPreview);
         document.getElementById('editBatchDateToggle').addEventListener('change', (e) => { setBatchDateOverrideEnabled(e.target.checked); updateEditBatchPreview(); });
@@ -3508,133 +3734,119 @@
         document.getElementById('resetBatchDateBtn').addEventListener('click', () => { setBatchDateInputs(new Date()); setBatchDateOverrideEnabled(false); updateEditBatchPreview(); });
         document.getElementById('editCatKarung').addEventListener('change', () => { if (document.getElementById('editCatKarung').checked) document.getElementById('editCatBok').checked = false; });
         document.getElementById('editCatBok').addEventListener('change', () => { if (document.getElementById('editCatBok').checked) document.getElementById('editCatKarung').checked = false; });
-
+        document.getElementById('toggleScanBtn').addEventListener('click', () => { if (document.getElementById('cameraScanBox').classList.contains('open')) stopCamera(); else startCamera(); });
+        document.getElementById('stopScanBtn').addEventListener('click', stopCamera);
+        document.getElementById('captureScanBtn').addEventListener('click', async () => { const video = document.getElementById('cameraVideo'), canvas = document.getElementById('cameraCanvas'); if (!cameraReady || !video.videoWidth) { document.getElementById('ocrStatusText').textContent = 'Kamera belum siap.'; return; } canvas.width = video.videoWidth; canvas.height = video.videoHeight; canvas.getContext('2d').drawImage(video, 0, 0); await runOcrOnSource(canvas); });
+        document.getElementById('scanFileInput').addEventListener('change', async (e) => { const file = e.target.files && e.target.files[0]; if (!file) return; document.getElementById('cameraScanBox').classList.add('open'); await runOcrOnSource(file); e.target.value = ''; });
         document.getElementById('askClearCellBtn').addEventListener('click', () => document.getElementById('clearConfirmBox').classList.add('open'));
         document.getElementById('cancelClearConfirmBtn').addEventListener('click', () => document.getElementById('clearConfirmBox').classList.remove('open'));
-        document.getElementById('confirmClearCellBtn').addEventListener('click', () => { const key = document.getElementById('editSlotKey').value, slot = slotsData[key]; if (!slot || isCellLocked(slot.cs, slot.rack)) return; const prev = Number(slot.qty) || 0, prod = slot.produk; slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0; addLog(slot.cs, slot.rack, 'reset_cell', slot.id, prod, -prev); saveAll(); renderAll(); upsertSlotSupabase(slot); closeCellModal(); showToast('Sel dikosongkan.'); });
-
-        document.getElementById('inputOneLineBody').addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-correct-idx]');
-          if (!btn) return;
-          const idx = parseInt(btn.dataset.correctIdx, 10);
-          const mode = btn.dataset.correctMode || 'input';
-          const rows = getShiftRowsForMode(mode);
-          const targetRow = rows[idx];
-          if (!targetRow) return;
-          document.getElementById('editCs').value = targetRow.cs || 'CS 2B';
-          document.getElementById('editAddress').value = targetRow.alamat || '';
-          document.getElementById('editProduct').value = targetRow.produk === '-' ? '' : (targetRow.produk || '');
-          document.getElementById('editQty').value = String(Math.abs(Number(targetRow.delta) || 0));
-          if (targetRow.kategori === 'Karung') { document.getElementById('editCatKarung').checked = true; document.getElementById('editCatBok').checked = false; }
-          else if (targetRow.kategori === 'Bok') { document.getElementById('editCatBok').checked = true; document.getElementById('editCatKarung').checked = false; }
-          const matchedCode = ['A01AA0', 'A01AB0', 'A01BB0'].find((c) => compactCode(targetRow.kode || '').endsWith(c));
-          if (matchedCode) document.getElementById('editCode').value = matchedCode;
-          updateEditBatchPreview();
-          showToast(`Data ${targetRow.alamat} dimuat ke form untuk koreksi.`);
+        document.getElementById('confirmClearCellBtn').addEventListener('click', () => {
+          const slot = slotsData[document.getElementById('editSlotKey').value]; if (!slot) return;
+          if (slot.produk) addLog(slot.cs, slot.rack, 'reset_cell', slot.id, slot.produk, -(Number(slot.qty) || 0), slot.kodeProduksi, slot.kategori);
+          slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0;
+          saveAll(); renderAll(); upsertSlotSupabase(slot); closeCellModal(); showToast('Sel dikosongkan.');
         });
 
         document.getElementById('downloadShiftRekapBtn').addEventListener('click', () => {
           const mode = currentModalMode === 'output' ? 'output' : 'input';
           const rows = getShiftRowsForMode(mode);
-          if (!rows.length) { showToast('Belum ada rekap shift ini untuk diunduh.'); return; }
+          if (!rows.length) { showToast('Belum ada rekap shift untuk diunduh.'); return; }
           const lines = ['waktu,shift,jenis,cs,alamat,produk,kode_produksi,kategori,qty'];
-          rows.forEach((r) => lines.push(`${r.waktu},"${r.shift}",${r.jenis},${r.cs},${r.alamat},"${String(r.produk || '').replace(/"/g, '""')}",${compactCode(r.kode || '')},"${r.kategori || ''}",${Math.abs(Number(r.delta) || 0)}`));
+          rows.forEach((r) => lines.push(`${r.waktu},"${r.shift}",${mode},${r.cs||''},${r.alamat},"${String(r.produk||'').replace(/"/g,'""')}",${compactCode(r.kode||'')},"${r.kategori||''}",${Math.abs(Number(r.delta)||0)}`));
           const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `rekap_${mode}_${formatDateKey(new Date())}.csv`; a.click(); URL.revokeObjectURL(url);
         });
 
-        document.getElementById('cellEditForm').addEventListener('submit', async (e) => {
+        document.getElementById('inputOneLineBody').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-correct-idx]');
+          if (!btn) return;
+          const idx = parseInt(btn.dataset.correctIdx, 10);
+          const mode = btn.dataset.correctMode === 'output' ? 'output' : 'input';
+          const rows = getShiftRowsForMode(mode);
+          const row = rows[idx];
+          if (!row) return;
+          const parsed = parseAddressInput(row.cs || 'CS 2B', row.alamat);
+          const slot = parsed ? slotsData[parsed.key] : null;
+          const qtyAbs = Math.abs(Number(row.delta) || 0);
+          if (slot) {
+            if (mode === 'input') {
+              slot.qty = Math.max(0, (Number(slot.qty) || 0) - qtyAbs);
+              if (slot.qty === 0) { slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; }
+            } else {
+              slot.produk = slot.produk || row.produk;
+              slot.kodeProduksi = slot.kodeProduksi || compactCode(row.kode || '');
+              slot.kategori = slot.kategori || row.kategori || '';
+              slot.qty = (Number(slot.qty) || 0) + qtyAbs;
+            }
+            upsertSlotSupabase(slot);
+          }
+          const logIdx = mutationLogs.lastIndexOf(row);
+          if (logIdx >= 0) mutationLogs.splice(logIdx, 1);
+          saveAll(); renderAll(); renderInputOneLineTable();
+          showToast(`Koreksi ${mode} ${row.alamat} (${qtyAbs}) diterapkan.`);
+        });
+
+        document.getElementById('cellEditForm').addEventListener('submit', (e) => {
           e.preventDefault();
-          const key = document.getElementById('editSlotKey').value, mode = document.getElementById('editModalMode').value, errEl = document.getElementById('editError');
-          errEl.classList.add('hidden');
-          let slot = key ? slotsData[key] : null;
-          const isTaskbarIO = mode === 'input' || mode === 'output';
+          const mode = document.getElementById('editModalMode').value, isTaskbarIO = mode === 'input' || mode === 'output', errEl = document.getElementById('editError');
+          const selectedCs = document.getElementById('editCs').value;
+          let slot = slotsData[document.getElementById('editSlotKey').value];
           if (isTaskbarIO) {
-            const csVal = document.getElementById('editCs').value, addrRaw = document.getElementById('editAddress').value;
-            if (!csVal) { errEl.textContent = 'Pilih CS (CS 2B atau CS 2A).'; errEl.classList.remove('hidden'); return; }
-            const parsed = parseAddressInput(csVal, addrRaw);
-            if (!parsed) { errEl.textContent = 'Alamat/CELL tidak valid untuk CS terpilih.'; errEl.classList.remove('hidden'); return; }
-            if (isCellLocked(csVal, parsed.rack)) { errEl.textContent = `${csVal} CELL ${parsed.rack} terkunci.`; errEl.classList.remove('hidden'); return; }
+            if (!selectedCs) { errEl.textContent = 'Pilih CS (CS 2B atau CS 2A) terlebih dahulu.'; errEl.classList.remove('hidden'); return; }
+            const parsed = parseAddressInput(selectedCs, document.getElementById('editAddress').value);
+            if (!parsed) { errEl.textContent = `Alamat/CELL tidak valid untuk ${selectedCs} (contoh: A5.1).`; errEl.classList.remove('hidden'); return; }
             slot = slotsData[parsed.key];
           }
-          if (!slot || isCellLocked(slot.cs, slot.rack)) return;
-
+          if (!slot) return;
+          if (isCellLocked(slot.cs, slot.rack)) { errEl.textContent = `${slot.cs} CELL ${slot.rack} terkunci.`; errEl.classList.remove('hidden'); return; }
           const prod = document.getElementById('editProduct').value.trim(), code = document.getElementById('editCode').value;
-          const batchCode = buildProductionCode(code, document.getElementById('editBatchYear').value, document.getElementById('editBatchMonth').value, document.getElementById('editBatchDay').value);
-          const kat = document.getElementById('editCatKarung').checked ? 'Karung' : (document.getElementById('editCatBok').checked ? 'Bok' : ''), qty = parseInt(document.getElementById('editQty').value, 10);
-          if (!Number.isFinite(qty) || qty < 0) { errEl.textContent = 'Jumlah harus angka >= 0.'; errEl.classList.remove('hidden'); return; }
-
+          const kat = document.getElementById('editCatKarung').checked ? 'Karung' : (document.getElementById('editCatBok').checked ? 'Bok' : '');
+          const qty = parseInt(document.getElementById('editQty').value, 10) || 0;
+          const batchDate = document.getElementById('editBatchDateToggle').checked
+            ? new Date(parseInt(document.getElementById('editBatchYear').value, 10) || new Date().getFullYear(), parseInt(document.getElementById('editBatchMonth').value, 10) || 0, parseInt(document.getElementById('editBatchDay').value, 10) || 1)
+            : new Date();
+          const fullCode = buildProductionCode(code, batchDate.getFullYear(), batchDate.getMonth(), batchDate.getDate());
           if (mode === 'input') {
-            if (!prod) { errEl.textContent = 'Nama barang wajib diisi.'; errEl.classList.remove('hidden'); return; }
-            if (qty <= 0) { errEl.textContent = 'Jumlah input harus > 0.'; errEl.classList.remove('hidden'); return; }
-            if (slot.produk && slot.produk.toLowerCase() !== prod.toLowerCase()) { errEl.textContent = `Alamat ${slot.id} sudah berisi ${slot.produk}.`; errEl.classList.remove('hidden'); return; }
-            const usedKat = kat || slot.kategori || 'Karung';
-            slot.produk = prod; slot.kodeProduksi = batchCode; slot.kategori = usedKat; slot.qty = (Number(slot.qty) || 0) + qty;
-            addLog(slot.cs, slot.rack, 'input', slot.id, prod, qty, batchCode, usedKat);
-            saveAll(); renderAll(); await upsertSlotSupabase(slot);
-            resetFormStandby('input'); showToast(`Input ${slot.cs} ${slot.id} (+${qty}) tersimpan.`); return;
-          }
-          if (mode === 'output') {
-            if (qty <= 0) { errEl.textContent = 'Jumlah output harus > 0.'; errEl.classList.remove('hidden'); return; }
-            if (!slot.produk || Number(slot.qty) <= 0) { errEl.textContent = `Alamat ${slot.id} kosong.`; errEl.classList.remove('hidden'); return; }
-            if (prod && slot.produk.toLowerCase() !== prod.toLowerCase()) { errEl.textContent = `Barang di ${slot.id} adalah ${slot.produk}.`; errEl.classList.remove('hidden'); return; }
-            if (qty > Number(slot.qty)) { errEl.textContent = `Stok di ${slot.id} hanya ${slot.qty}.`; errEl.classList.remove('hidden'); return; }
-            const nextQty = Number(slot.qty) - qty, outProd = slot.produk, outCode = slot.kodeProduksi, outKat = slot.kategori;
+            if (!prod || qty <= 0) { errEl.textContent = 'Nama barang dan Qty (> 0) wajib diisi.'; errEl.classList.remove('hidden'); return; }
+            if (slot.produk && slot.produk.toLowerCase() !== prod.toLowerCase()) { errEl.textContent = `Slot terisi ${slot.produk}.`; errEl.classList.remove('hidden'); return; }
+            slot.produk = prod; slot.kodeProduksi = fullCode; slot.kategori = kat || slot.kategori || 'Karung'; slot.qty = (Number(slot.qty) || 0) + qty;
+            addLog(slot.cs, slot.rack, 'input', slot.id, prod, qty, fullCode, slot.kategori);
+          } else if (mode === 'output') {
+            if (qty <= 0 || !slot.produk || qty > Number(slot.qty)) { errEl.textContent = `Qty output tidak valid (stok ${slot.qty || 0}).`; errEl.classList.remove('hidden'); return; }
+            const nextQty = Number(slot.qty) - qty, oldProd = slot.produk, oldCode = slot.kodeProduksi, oldKat = slot.kategori;
             if (nextQty <= 0) { slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0; } else slot.qty = nextQty;
-            addLog(slot.cs, slot.rack, 'output', slot.id, outProd, -qty, outCode, outKat);
-            saveAll(); renderAll(); await upsertSlotSupabase(slot);
-            resetFormStandby('output'); showToast(`Output ${slot.cs} ${slot.id} (-${qty}) tersimpan.`); return;
+            addLog(slot.cs, slot.rack, 'output', slot.id, oldProd, -qty, oldCode, oldKat);
+          } else {
+            const prevQty = Number(slot.qty) || 0;
+            if (!prod || qty <= 0) { slot.produk = ''; slot.kodeProduksi = ''; slot.kategori = ''; slot.qty = 0; if (prevQty > 0) addLog(slot.cs, slot.rack, 'reset_cell', slot.id, '-', -prevQty, fullCode, kat); }
+            else { slot.produk = prod; slot.kodeProduksi = fullCode; slot.kategori = kat; slot.qty = qty; if (qty - prevQty !== 0) addLog(slot.cs, slot.rack, qty - prevQty > 0 ? 'input' : 'output', slot.id, prod, qty - prevQty, fullCode, kat); }
           }
-          const prevQty = Number(slot.qty) || 0, usedKat = kat || slot.kategori || (prod ? 'Karung' : '');
-          slot.produk = prod; slot.kodeProduksi = prod ? batchCode : ''; slot.kategori = prod ? usedKat : ''; slot.qty = prod ? qty : 0;
-          addLog(slot.cs, slot.rack, 'input', slot.id, prod || 'KOSONG', slot.qty - prevQty, slot.kodeProduksi, slot.kategori);
-          saveAll(); renderAll(); await upsertSlotSupabase(slot); closeCellModal(); showToast('Perubahan sel tersimpan.');
+          errEl.classList.add('hidden'); saveAll(); renderAll(); upsertSlotSupabase(slot);
+          if (isTaskbarIO) { resetFormStandby(mode); showToast(`${mode === 'input' ? 'Input' : 'Output'} ${slot.cs} ${slot.id} tersimpan.`); }
+          else { closeCellModal(); showToast('Sel tersimpan.'); }
         });
-
-        document.getElementById('masterSearchInput').addEventListener('input', (e) => { masterQuery = e.target.value; renderAll(); });
-        document.getElementById('exportMasterCsvBtn').addEventListener('click', () => downloadCellsCsv('master_barang_systemasi_cs.csv', Object.values(slotsData).filter((c) => c.produk.trim())));
-        document.getElementById('importMasterCsvInput').addEventListener('change', async (e) => {
-          const f = e.target.files && e.target.files[0]; if (!f) return;
-          const lines = (await f.text()).split(/\r?\n/).map((l) => l.trim()).filter(Boolean); let imported = 0;
-          for (let i = 1; i < lines.length; i++) {
-            const cols = parseCsvLine(lines[i]); if (cols.length < 3) continue;
-            const cs = CS_LIST.includes((cols[0] || '').trim()) ? cols[0].trim() : 'CS 2B', addr = (cols[1] || '').trim().toUpperCase(), parsed = parseAddressInput(cs, addr); if (!parsed) continue;
-            const slot = slotsData[parsed.key]; if (!slot || isCellLocked(slot.cs, slot.rack)) continue;
-            slot.produk = (cols[2] || '').trim(); slot.kodeProduksi = compactCode(cols[3] || ''); slot.kategori = (cols[4] || '').trim(); slot.qty = Math.max(0, parseInt(cols[5] || '0', 10) || 0);
-            imported++; await upsertSlotSupabase(slot);
-          }
-          saveAll(); renderAll(); e.target.value = ''; showToast(`Import CSV selesai (${imported} baris).`);
-        });
-        document.getElementById('syncStatusLamp').addEventListener('click', async () => { showToast('Menyinkronkan dengan Supabase...'); await Promise.all([syncSupabaseProdak(), pullSlotsSupabase(), pullLocksSupabase(), pullTransfersSupabase()]); });
       }
 
-      function tickClock() {
+      function updateClockAndShift() {
         const now = new Date();
         document.getElementById('liveClockTime').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-        document.getElementById('liveClockDate').textContent = now.toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-        const dayKey = formatDateKey(now);
-        if (dayKey !== lastQuoteDayKey) {
-          lastQuoteDayKey = dayKey;
-          const q = DAILY_QUOTES[now.getDate() % DAILY_QUOTES.length];
-          document.getElementById('dailyQuoteText').textContent = q.text;
-          document.getElementById('dailyQuoteTag').textContent = q.tag;
-        }
-        const nextShift = computeShift(now);
-        if (nextShift !== activeShift || dayKey !== lastDayKey) {
-          activeShift = nextShift; lastDayKey = dayKey;
+        document.getElementById('liveClockDate').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
+        const shift = computeShift(now), dayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        if (shift !== activeShift || dayKey !== lastDayKey) {
+          activeShift = shift; lastDayKey = dayKey;
           document.getElementById('activeShiftBadge').textContent = `Shift: ${activeShift}`;
-          renderDashboardCharts();
-          if (!document.getElementById('cellEditModal').classList.contains('open')) return;
-          if (!document.getElementById('inputOneLineWrap').classList.contains('hidden')) renderInputOneLineTable();
+          renderLogs(); renderDashboardCharts();
+          if (document.getElementById('cellEditModal').classList.contains('open') && (currentModalMode === 'input' || currentModalMode === 'output')) renderInputOneLineTable();
         }
+        if (dayKey !== lastQuoteDayKey) { lastQuoteDayKey = dayKey; const q = DAILY_QUOTES[now.getDate() % DAILY_QUOTES.length]; document.getElementById('dailyQuoteText').textContent = q.text; document.getElementById('dailyQuoteTag').textContent = q.tag; }
       }
 
-      function init() {
-        loadAll(); buildDrawerRacks(); buildCsRacks('CS 2B', 'cs2bRacksWrap'); buildCsRacks('CS 2A', 'cs2aRacksWrap');
-        buildAccessCellButtons(); bindEvents(); syncProductDatalist(); renderLogs(); renderLoadingInputs(); applyLocksUI(); renderAll();
+      async function init() {
+        buildDrawerRacks(); buildCsRacks('CS 2B', 'cs2bRacksWrap'); buildCsRacks('CS 2A', 'cs2aRacksWrap'); buildAccessCellButtons();
+        loadAll(); syncProductDatalist(); applyLocksUI(); renderLogs(); renderAll(); renderLoadingInputs(); renderLoadingTable(); renderBulkIoTable(); bindEvents(); updateClockAndShift();
+        setInterval(updateClockAndShift, 1000);
         try { history.replaceState({ sysNav: 'home', t: Date.now() }, ''); } catch (_) {}
-        tickClock(); setInterval(tickClock, 1000);
-        Promise.all([syncSupabaseProdak(), pullSlotsSupabase(), pullLocksSupabase(), pullTransfersSupabase()]);
+        await syncSupabaseProdak(); await pullSlotsSupabase(); await pullLocksSupabase(); await pullTransfersSupabase();
       }
 
       init();
